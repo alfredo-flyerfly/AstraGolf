@@ -33,3 +33,17 @@ build/
 # macOS System Files
 # ==========================================
 .DS_Store
+
+# Local backend/runtime artifacts
+.bootstrap/
+.python/
+.cache/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+!.env.example
+!backend/.env.example
+evaluation-results/
+*.xcresult

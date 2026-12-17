@@ -1,0 +1,1218 @@
+{
+  "version": "1.0",
+  "status": "Provisional coaching guidance; not professionally validated.",
+  "tendencies": [
+    {
+      "id": "early_extension",
+      "name": "Early extension",
+      "definition": "Pelvis appears to move toward the ball during delivery.",
+      "camera_angles": [
+        "down_the_line"
+      ],
+      "positions": [
+        "P1",
+        "P5",
+        "P6",
+        "P7"
+      ],
+      "evidence_required": [
+        "Compare pelvis depth against address with a stationary camera."
+      ],
+      "potential_contributors": [
+        "Setup too close",
+        "steep delivery",
+        "balance strategy"
+      ],
+      "potential_compensations": [
+        "Arms lift",
+        "torso stands up"
+      ],
+      "possible_effects": [
+        "Reduced delivery space; variable contact"
+      ],
+      "alternative_explanations": [
+        "Camera parallax",
+        "loose clothing"
+      ],
+      "drill_ids": [
+        "drill_early_extension"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "reverse_spine_tilt",
+      "name": "Reverse spine tilt tendency",
+      "definition": "Upper torso appears to lean toward the target at the top.",
+      "camera_angles": [
+        "face_on"
+      ],
+      "positions": [
+        "P1",
+        "P4"
+      ],
+      "evidence_required": [
+        "Visible pelvis and shoulder centers at address and top."
+      ],
+      "potential_contributors": [
+        "Excessive trail-side extension",
+        "arm overrun"
+      ],
+      "potential_compensations": [
+        "Late lateral recovery"
+      ],
+      "possible_effects": [
+        "Inconsistent low point"
+      ],
+      "alternative_explanations": [
+        "Camera tilt",
+        "individual anatomy"
+      ],
+      "drill_ids": [
+        "drill_reverse_spine_tilt"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "excessive_sway",
+      "name": "Excessive backswing sway",
+      "definition": "Pelvis translates markedly toward the trail side during backswing.",
+      "camera_angles": [
+        "face_on"
+      ],
+      "positions": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "evidence_required": [
+        "Track pelvis relative to address; distinguish rotation from translation."
+      ],
+      "potential_contributors": [
+        "Setup imbalance",
+        "seeking extra backswing length"
+      ],
+      "potential_compensations": [
+        "Large downswing slide"
+      ],
+      "possible_effects": [
+        "Less consistent strike"
+      ],
+      "alternative_explanations": [
+        "Off-center camera",
+        "functional lateral motion"
+      ],
+      "drill_ids": [
+        "drill_excessive_sway"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "inside_takeaway",
+      "name": "Inside takeaway",
+      "definition": "Clubhead appears to travel substantially behind the hands early.",
+      "camera_angles": [
+        "down_the_line"
+      ],
+      "positions": [
+        "P1",
+        "P2"
+      ],
+      "evidence_required": [
+        "Clearly visible clubhead and hands in multiple takeaway frames."
+      ],
+      "potential_contributors": [
+        "Early forearm roll",
+        "inward hand path"
+      ],
+      "potential_compensations": [
+        "Steeper transition to recover"
+      ],
+      "possible_effects": [
+        "Timing-dependent delivery"
+      ],
+      "alternative_explanations": [
+        "Camera not on hand line",
+        "intentional shot shape"
+      ],
+      "drill_ids": [
+        "drill_inside_takeaway"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "outside_takeaway",
+      "name": "Outside takeaway",
+      "definition": "Clubhead appears to move away from the golfer early.",
+      "camera_angles": [
+        "down_the_line"
+      ],
+      "positions": [
+        "P1",
+        "P2"
+      ],
+      "evidence_required": [
+        "Hands and clubhead visible from a suitable hand-line camera."
+      ],
+      "potential_contributors": [
+        "Arms push away",
+        "limited early torso turn"
+      ],
+      "potential_compensations": [
+        "Loop inside in transition"
+      ],
+      "possible_effects": [
+        "Additional timing demands"
+      ],
+      "alternative_explanations": [
+        "Camera position",
+        "deliberate loop"
+      ],
+      "drill_ids": [
+        "drill_outside_takeaway"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "over_the_top",
+      "name": "Over-the-top transition",
+      "definition": "Hands or club appear to move outward relative to backswing during transition.",
+      "camera_angles": [
+        "down_the_line"
+      ],
+      "positions": [
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "evidence_required": [
+        "Continuous transition footage with club and hands visible."
+      ],
+      "potential_contributors": [
+        "Abrupt upper-body start",
+        "backswing position"
+      ],
+      "potential_compensations": [
+        "Late release adjustment"
+      ],
+      "possible_effects": [
+        "Potential pull or cut if supported by ball flight"
+      ],
+      "alternative_explanations": [
+        "Camera parallax",
+        "intentional fade"
+      ],
+      "drill_ids": [
+        "drill_over_the_top"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "shaft_steepening",
+      "name": "Excessive shaft steepening",
+      "definition": "Shaft appears more upright in transition than the delivery requires.",
+      "camera_angles": [
+        "down_the_line"
+      ],
+      "positions": [
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "evidence_required": [
+        "Clearly visible shaft over several transition frames."
+      ],
+      "potential_contributors": [
+        "Outward hand movement",
+        "early shoulder opening"
+      ],
+      "potential_compensations": [
+        "Standing up",
+        "handle raise"
+      ],
+      "possible_effects": [
+        "Variable delivery and strike"
+      ],
+      "alternative_explanations": [
+        "Rolling shutter",
+        "shaft blur"
+      ],
+      "drill_ids": [
+        "drill_shaft_steepening"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "excessive_shallowing",
+      "name": "Excessive shallowing",
+      "definition": "Club appears to drop excessively behind the body in delivery.",
+      "camera_angles": [
+        "down_the_line"
+      ],
+      "positions": [
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "evidence_required": [
+        "Visible club and hands through delivery; no inference from wrists alone."
+      ],
+      "potential_contributors": [
+        "Overdone shallowing feel",
+        "delayed arm motion"
+      ],
+      "potential_compensations": [
+        "Late hand flip",
+        "rotation stall"
+      ],
+      "possible_effects": [
+        "Timing-sensitive contact"
+      ],
+      "alternative_explanations": [
+        "Intended draw",
+        "perspective"
+      ],
+      "drill_ids": [
+        "drill_excessive_shallowing"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "casting",
+      "name": "Casting tendency",
+      "definition": "Wrist-club angle appears to open early in downswing.",
+      "camera_angles": [
+        "face_on"
+      ],
+      "positions": [
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "evidence_required": [
+        "Shaft and hands visible; body pose alone is insufficient."
+      ],
+      "potential_contributors": [
+        "Rushed transition",
+        "attempt to lift the ball"
+      ],
+      "potential_compensations": [
+        "Late torso adjustment"
+      ],
+      "possible_effects": [
+        "Possible inefficient delivery"
+      ],
+      "alternative_explanations": [
+        "Motion blur",
+        "club geometry"
+      ],
+      "drill_ids": [
+        "drill_casting"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "flipping",
+      "name": "Flipping tendency",
+      "definition": "Clubhead appears to pass the hands rapidly near impact.",
+      "camera_angles": [
+        "face_on"
+      ],
+      "positions": [
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "evidence_required": [
+        "High-temporal-resolution visible shaft, hands and impact neighborhood."
+      ],
+      "potential_contributors": [
+        "Late recovery from delivery",
+        "low-point strategy"
+      ],
+      "potential_compensations": [
+        "Torso stalls",
+        "lead wrist changes"
+      ],
+      "possible_effects": [
+        "Variable strike or launch"
+      ],
+      "alternative_explanations": [
+        "Impact between frames",
+        "intentional high shot"
+      ],
+      "drill_ids": [
+        "drill_flipping"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "chicken_wing",
+      "name": "Lead-arm folding",
+      "definition": "Lead elbow appears to bend and separate early after impact.",
+      "camera_angles": [
+        "face_on"
+      ],
+      "positions": [
+        "P7",
+        "P8",
+        "P9"
+      ],
+      "evidence_required": [
+        "Lead elbow and shoulder visible after strike."
+      ],
+      "potential_contributors": [
+        "Delivery constraint",
+        "avoiding ground contact"
+      ],
+      "potential_compensations": [
+        "Shortened finish"
+      ],
+      "possible_effects": [
+        "Variable extension through strike"
+      ],
+      "alternative_explanations": [
+        "Shot type",
+        "occlusion"
+      ],
+      "drill_ids": [
+        "drill_chicken_wing"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "overswinging",
+      "name": "Overswinging tendency",
+      "definition": "Arms or club continue after the torso appears to complete its backswing.",
+      "camera_angles": [
+        "face_on",
+        "down_the_line"
+      ],
+      "positions": [
+        "P3",
+        "P4"
+      ],
+      "evidence_required": [
+        "Sequence into the top; compare arms with torso motion."
+      ],
+      "potential_contributors": [
+        "Seeking distance",
+        "limited coordination"
+      ],
+      "potential_compensations": [
+        "Rushed recovery in transition"
+      ],
+      "possible_effects": [
+        "Timing demands"
+      ],
+      "alternative_explanations": [
+        "Flexible but functional backswing"
+      ],
+      "drill_ids": [
+        "drill_overswinging"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "arm_structure",
+      "name": "Loss of arm structure",
+      "definition": "Arm spacing or flexion changes abruptly during backswing or delivery.",
+      "camera_angles": [
+        "face_on",
+        "down_the_line"
+      ],
+      "positions": [
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "evidence_required": [
+        "Reliable elbow and wrist visibility through the relevant interval."
+      ],
+      "potential_contributors": [
+        "Overlong backswing",
+        "excessive grip tension"
+      ],
+      "potential_compensations": [
+        "Late rerouting"
+      ],
+      "possible_effects": [
+        "Variable delivery"
+      ],
+      "alternative_explanations": [
+        "Pose swap",
+        "natural arm folding"
+      ],
+      "drill_ids": [
+        "drill_arm_structure"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "loss_of_posture",
+      "name": "Loss of posture",
+      "definition": "Torso inclination changes substantially before the strike.",
+      "camera_angles": [
+        "down_the_line"
+      ],
+      "positions": [
+        "P1",
+        "P5",
+        "P6",
+        "P7"
+      ],
+      "evidence_required": [
+        "Shoulder and pelvis centers visible with stable camera."
+      ],
+      "potential_contributors": [
+        "Balance change",
+        "delivery compensation"
+      ],
+      "potential_compensations": [
+        "Handle raise",
+        "altered strike height"
+      ],
+      "possible_effects": [
+        "Contact variability"
+      ],
+      "alternative_explanations": [
+        "Perspective",
+        "normal rotation changes projection"
+      ],
+      "drill_ids": [
+        "drill_loss_of_posture"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "lateral_slide",
+      "name": "Excessive lateral slide",
+      "definition": "Pelvis continues targetward with limited apparent turning in delivery.",
+      "camera_angles": [
+        "face_on"
+      ],
+      "positions": [
+        "P4",
+        "P5",
+        "P6",
+        "P7"
+      ],
+      "evidence_required": [
+        "Pelvis displacement and visible turning cues over time."
+      ],
+      "potential_contributors": [
+        "Overdone weight-shift feel",
+        "late transition"
+      ],
+      "potential_compensations": [
+        "Upper body hangs back"
+      ],
+      "possible_effects": [
+        "Low-point variability"
+      ],
+      "alternative_explanations": [
+        "Necessary shift",
+        "camera misalignment"
+      ],
+      "drill_ids": [
+        "drill_lateral_slide"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "restricted_rotation",
+      "name": "Restricted apparent turn",
+      "definition": "Visible torso movement is limited relative to arm travel.",
+      "camera_angles": [
+        "down_the_line",
+        "face_on"
+      ],
+      "positions": [
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "evidence_required": [
+        "Multiple torso cues, not a claimed 3D shoulder angle."
+      ],
+      "potential_contributors": [
+        "Setup strategy",
+        "arm-dominant motion"
+      ],
+      "potential_compensations": [
+        "Arm overrun"
+      ],
+      "possible_effects": [
+        "Timing demands"
+      ],
+      "alternative_explanations": [
+        "Clothing",
+        "view projection",
+        "functional short swing"
+      ],
+      "drill_ids": [
+        "drill_restricted_rotation"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "rotation_stall",
+      "name": "Apparent rotation stall",
+      "definition": "Visible torso turning appears to slow while arms pass through delivery.",
+      "camera_angles": [
+        "down_the_line",
+        "face_on"
+      ],
+      "positions": [
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "evidence_required": [
+        "Continuous delivery with adequate frame coverage and torso cues."
+      ],
+      "potential_contributors": [
+        "Recovery from club position",
+        "strike strategy"
+      ],
+      "potential_compensations": [
+        "Rapid hand release"
+      ],
+      "possible_effects": [
+        "Timing-dependent delivery"
+      ],
+      "alternative_explanations": [
+        "Projection",
+        "normal segment dynamics"
+      ],
+      "drill_ids": [
+        "drill_rotation_stall"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "rushed_transition",
+      "name": "Rushed transition",
+      "definition": "Direction change at the top appears abrupt.",
+      "camera_angles": [
+        "face_on",
+        "down_the_line"
+      ],
+      "positions": [
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "evidence_required": [
+        "Continuous video around the top with known playback caveats."
+      ],
+      "potential_contributors": [
+        "Effort to hit hard",
+        "overlong backswing"
+      ],
+      "potential_compensations": [
+        "Early release",
+        "outward hand motion"
+      ],
+      "possible_effects": [
+        "Reduced repeatability"
+      ],
+      "alternative_explanations": [
+        "Edited or variable-speed playback"
+      ],
+      "drill_ids": [
+        "drill_rushed_transition"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "setup_reaching",
+      "name": "Setup reaching",
+      "definition": "Hands appear far from the body with stretched arm posture at address.",
+      "camera_angles": [
+        "down_the_line"
+      ],
+      "positions": [
+        "P1"
+      ],
+      "evidence_required": [
+        "Entire body, hands, club and ball visible at setup."
+      ],
+      "potential_contributors": [
+        "Ball too far away",
+        "excessive forward lean"
+      ],
+      "potential_compensations": [
+        "Balance shift during swing"
+      ],
+      "possible_effects": [
+        "Variable strike"
+      ],
+      "alternative_explanations": [
+        "Long club",
+        "camera offset"
+      ],
+      "drill_ids": [
+        "drill_setup_reaching"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    },
+    {
+      "id": "finish_instability",
+      "name": "Finish instability",
+      "definition": "Golfer visibly steps, falls or wobbles unexpectedly after the strike.",
+      "camera_angles": [
+        "face_on",
+        "down_the_line"
+      ],
+      "positions": [
+        "P8",
+        "P9",
+        "P10"
+      ],
+      "evidence_required": [
+        "Full feet and finish visible; distinguish intentional step-through."
+      ],
+      "potential_contributors": [
+        "Excessive effort",
+        "unstable setup"
+      ],
+      "potential_compensations": [
+        "Recovery step"
+      ],
+      "possible_effects": [
+        "Inconsistent balance and repeatability"
+      ],
+      "alternative_explanations": [
+        "Uneven ground",
+        "deliberate finish style"
+      ],
+      "drill_ids": [
+        "drill_finish_instability"
+      ],
+      "measurement_limitations": [
+        "Single-view projection cannot establish true 3D mechanics or causal relationships."
+      ]
+    }
+  ],
+  "drills": [
+    {
+      "id": "drill_early_extension",
+      "name": "Chair depth rehearsal",
+      "purpose": "Rehearse rotating while maintaining gentle contact with a chair behind the hips.",
+      "applicable_tendencies": [
+        "early_extension"
+      ],
+      "instructions": [
+        "Set a stable chair behind the hips without leaning on it.",
+        "Make slow half backswings.",
+        "Turn through while the trail then lead glute lightly brushes the chair."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Pelvis does not visibly move closer to the ball line."
+      ],
+      "cautions": [
+        "Do not force the pelvis backward or use an unstable chair."
+      ]
+    },
+    {
+      "id": "drill_reverse_spine_tilt",
+      "name": "Centered top rehearsal",
+      "purpose": "Explore a supported top position without exaggerating side bend.",
+      "applicable_tendencies": [
+        "reverse_spine_tilt"
+      ],
+      "instructions": [
+        "Cross arms over chest.",
+        "Turn slowly to a comfortable backswing.",
+        "Compare shoulder center with pelvis center on video."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Top position is repeatable with less abrupt targetward lean."
+      ],
+      "cautions": [
+        "Stop if uncomfortable; no flexibility diagnosis."
+      ]
+    },
+    {
+      "id": "drill_excessive_sway",
+      "name": "Trail-side boundary",
+      "purpose": "Rehearse a centered turn with a visual boundary.",
+      "applicable_tendencies": [
+        "excessive_sway"
+      ],
+      "instructions": [
+        "Place a soft vertical reference outside the trail hip.",
+        "Make slow turns without pushing into it.",
+        "Progress to short swings."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Trail hip remains inside the reference without restricting a comfortable turn."
+      ],
+      "cautions": [
+        "Do not brace the knee rigidly."
+      ]
+    },
+    {
+      "id": "drill_inside_takeaway",
+      "name": "Takeaway gate",
+      "purpose": "Explore a neutral early club path.",
+      "applicable_tendencies": [
+        "inside_takeaway"
+      ],
+      "instructions": [
+        "Place two soft markers along the intended takeaway corridor.",
+        "Rehearse the clubhead passing between them slowly.",
+        "Film the shaft-parallel checkpoint."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Clubhead stays visible near the corridor during early takeaway."
+      ],
+      "cautions": [
+        "Use soft markers; no rigid objects near a full-speed swing."
+      ]
+    },
+    {
+      "id": "drill_outside_takeaway",
+      "name": "Connected takeaway",
+      "purpose": "Coordinate early chest and hand motion.",
+      "applicable_tendencies": [
+        "outside_takeaway"
+      ],
+      "instructions": [
+        "Hold a small towel lightly between upper arms and chest.",
+        "Make waist-high rehearsals.",
+        "Let the chest and hands start together."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Early hand path looks smoother and repeatable."
+      ],
+      "cautions": [
+        "Do not pin the arms tightly."
+      ]
+    },
+    {
+      "id": "drill_over_the_top",
+      "name": "Transition pump",
+      "purpose": "Explore a delivery path with room for the arms.",
+      "applicable_tendencies": [
+        "over_the_top"
+      ],
+      "instructions": [
+        "Pause at a comfortable top.",
+        "Rehearse hands lowering as the body begins turning.",
+        "Repeat a gentle pump then make a half swing."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Delivery appears less abruptly outward across repeated recordings."
+      ],
+      "cautions": [
+        "Do not drop the hands behind the body excessively."
+      ]
+    },
+    {
+      "id": "drill_shaft_steepening",
+      "name": "Slow delivery checkpoint",
+      "purpose": "Explore a less abrupt shaft change.",
+      "applicable_tendencies": [
+        "shaft_steepening"
+      ],
+      "instructions": [
+        "Use slow motion from the top to lead-arm-parallel.",
+        "Check shaft visually in the same camera view.",
+        "Continue through a short finish."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Shaft transition is smoother without a forced late reroute."
+      ],
+      "cautions": [
+        "Shaft angle is visual, not a measured swing plane."
+      ]
+    },
+    {
+      "id": "drill_excessive_shallowing",
+      "name": "Hands in front rehearsal",
+      "purpose": "Keep arm delivery coordinated with torso motion.",
+      "applicable_tendencies": [
+        "excessive_shallowing"
+      ],
+      "instructions": [
+        "Make slow half swings.",
+        "Rehearse hands staying in front of the turning torso.",
+        "Check delivery and follow-through on video."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Hands and torso arrive through the strike together more consistently."
+      ],
+      "cautions": [
+        "Avoid forcing the shaft upright."
+      ]
+    },
+    {
+      "id": "drill_casting",
+      "name": "Unhurried transition",
+      "purpose": "Explore a smoother start down without forcing wrist angles.",
+      "applicable_tendencies": [
+        "casting"
+      ],
+      "instructions": [
+        "Make short swings with a soft pause at the top.",
+        "Let the arms start down smoothly.",
+        "Build to comfortable half speed."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Early downswing shows less abrupt throw of the club."
+      ],
+      "cautions": [
+        "Do not hold lag rigidly."
+      ]
+    },
+    {
+      "id": "drill_flipping",
+      "name": "Brush beyond marker",
+      "purpose": "Explore a predictable low point with short swings.",
+      "applicable_tendencies": [
+        "flipping"
+      ],
+      "instructions": [
+        "Place a flat marker at the ball position.",
+        "Without a ball make short swings brushing the turf just beyond it.",
+        "Add gentle chip shots if safe."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Brush point is repeatable beyond the marker."
+      ],
+      "cautions": [
+        "No forced wrist bow or excessive handle drag."
+      ]
+    },
+    {
+      "id": "drill_chicken_wing",
+      "name": "Soft extension rehearsal",
+      "purpose": "Explore relaxed extension after a short strike.",
+      "applicable_tendencies": [
+        "chicken_wing"
+      ],
+      "instructions": [
+        "Make waist-high swings without a ball.",
+        "Let both arms lengthen naturally after the strike area.",
+        "Finish comfortably without locking elbows."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Arms extend smoothly before folding into the finish."
+      ],
+      "cautions": [
+        "Never force an elbow straight."
+      ]
+    },
+    {
+      "id": "drill_overswinging",
+      "name": "Compact backswing",
+      "purpose": "Find a repeatable comfortable top.",
+      "applicable_tendencies": [
+        "overswinging"
+      ],
+      "instructions": [
+        "Rehearse stopping when the chest turn feels complete.",
+        "Pause and check arm position.",
+        "Make three-quarter swings."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Top position repeats without a late arm overrun."
+      ],
+      "cautions": [
+        "Do not force a fixed backswing length."
+      ]
+    },
+    {
+      "id": "drill_arm_structure",
+      "name": "Wide-to-compact rehearsal",
+      "purpose": "Explore consistent arm spacing.",
+      "applicable_tendencies": [
+        "arm_structure"
+      ],
+      "instructions": [
+        "Make slow waist-high to chest-high swings.",
+        "Maintain comfortable space between hands and chest.",
+        "Compare consecutive repetitions."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Arm shape changes smoothly without abrupt collapse."
+      ],
+      "cautions": [
+        "Do not lock either elbow."
+      ]
+    },
+    {
+      "id": "drill_loss_of_posture",
+      "name": "Posture turn rehearsal",
+      "purpose": "Explore turning while keeping comfortable torso inclination.",
+      "applicable_tendencies": [
+        "loss_of_posture"
+      ],
+      "instructions": [
+        "Hold a club across the chest.",
+        "Turn slowly in golf posture.",
+        "Compare address and delivery-like positions."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Torso inclination changes gradually and repeatably."
+      ],
+      "cautions": [
+        "Do not freeze the spine angle."
+      ]
+    },
+    {
+      "id": "drill_lateral_slide",
+      "name": "Step and turn",
+      "purpose": "Coordinate a modest shift with continued turning.",
+      "applicable_tendencies": [
+        "lateral_slide"
+      ],
+      "instructions": [
+        "Make small step-through rehearsals without a ball.",
+        "Let the lead step initiate a smooth turn.",
+        "Progress to narrow-stance half swings."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Targetward movement blends into a balanced turn."
+      ],
+      "cautions": [
+        "Leave clear space; avoid exaggerated lunges."
+      ]
+    },
+    {
+      "id": "drill_restricted_rotation",
+      "name": "Comfortable chest turn",
+      "purpose": "Coordinate chest motion with a short backswing.",
+      "applicable_tendencies": [
+        "restricted_rotation"
+      ],
+      "instructions": [
+        "Cross arms over chest.",
+        "Turn only through a comfortable range.",
+        "Add the club and reproduce that turn."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Arms and chest move together without extra arm travel."
+      ],
+      "cautions": [
+        "No flexibility or injury inference; avoid stretching prescriptions."
+      ]
+    },
+    {
+      "id": "drill_rotation_stall",
+      "name": "Continuous turn finish",
+      "purpose": "Explore a smooth short swing through to finish.",
+      "applicable_tendencies": [
+        "rotation_stall"
+      ],
+      "instructions": [
+        "Make half swings with a soft rhythm.",
+        "Allow chest to keep moving into a comfortable finish.",
+        "Hold the finish briefly."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Chest motion appears continuous with stable contact."
+      ],
+      "cautions": [
+        "Not a measurement of kinematic sequencing."
+      ]
+    },
+    {
+      "id": "drill_rushed_transition",
+      "name": "Pause-and-go",
+      "purpose": "Explore a deliberate transition.",
+      "applicable_tendencies": [
+        "rushed_transition"
+      ],
+      "instructions": [
+        "Make a comfortable backswing.",
+        "Pause briefly without tightening the grip.",
+        "Swing through at reduced effort."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Transition looks smoother across several repetitions."
+      ],
+      "cautions": [
+        "Do not prescribe a numeric tempo with unknown capture timing."
+      ]
+    },
+    {
+      "id": "drill_setup_reaching",
+      "name": "Natural arm hang setup",
+      "purpose": "Explore a comfortable distance to the ball.",
+      "applicable_tendencies": [
+        "setup_reaching"
+      ],
+      "instructions": [
+        "Take golf posture without a club and let arms hang.",
+        "Place the grip into that relaxed hand position.",
+        "Set the club behind a ball and compare."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Address looks comfortable and repeatable with less reaching."
+      ],
+      "cautions": [
+        "No universal hand-to-thigh distance."
+      ]
+    },
+    {
+      "id": "drill_finish_instability",
+      "name": "Hold a comfortable finish",
+      "purpose": "Practice finishing with control.",
+      "applicable_tendencies": [
+        "finish_instability"
+      ],
+      "instructions": [
+        "Make reduced-effort half swings.",
+        "Allow a natural finish.",
+        "Hold the position comfortably before resetting."
+      ],
+      "repetitions": "Two sets of five slow rehearsals; review before increasing speed.",
+      "equipment": [
+        "Golf club",
+        "Soft markers or stable chair only where specified"
+      ],
+      "success_criteria": [
+        "Finish is stable without an unintended recovery step."
+      ],
+      "cautions": [
+        "Use level ground; do not force an uncomfortable pose."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,828 @@
+{
+  "$defs": {
+    "Annotation": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "line",
+            "point",
+            "angle",
+            "text",
+            "landmark",
+            "reference_line"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/Point"
+          },
+          "title": "Points",
+          "type": "array"
+        },
+        "landmarks": {
+          "items": {
+            "enum": [
+              "nose",
+              "neck",
+              "left_shoulder",
+              "right_shoulder",
+              "left_elbow",
+              "right_elbow",
+              "left_wrist",
+              "right_wrist",
+              "left_hip",
+              "right_hip",
+              "left_knee",
+              "right_knee",
+              "left_ankle",
+              "right_ankle",
+              "shoulder_center",
+              "pelvis_center",
+              "hand_center"
+            ],
+            "type": "string"
+          },
+          "title": "Landmarks",
+          "type": "array"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "points",
+        "landmarks",
+        "label"
+      ],
+      "title": "Annotation",
+      "type": "object"
+    },
+    "Drill": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "purpose": {
+          "title": "Purpose",
+          "type": "string"
+        },
+        "instructions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Instructions",
+          "type": "array"
+        },
+        "repetitions": {
+          "title": "Repetitions",
+          "type": "string"
+        },
+        "equipment": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Equipment",
+          "type": "array"
+        },
+        "success_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Success Criteria",
+          "type": "array"
+        },
+        "finding_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Finding Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "purpose",
+        "instructions",
+        "repetitions",
+        "equipment",
+        "success_criteria",
+        "finding_ids"
+      ],
+      "title": "Drill",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "native_video",
+            "deterministic_measurement",
+            "pose_tracking"
+          ],
+          "title": "Source Type",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Timestamp"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Interval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position_id": {
+          "anyOf": [
+            {
+              "enum": [
+                "P1",
+                "P2",
+                "P3",
+                "P4",
+                "P5",
+                "P6",
+                "P7",
+                "P8",
+                "P9",
+                "P10"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Position Id"
+        },
+        "observation": {
+          "title": "Observation",
+          "type": "string"
+        },
+        "measurement_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Measurement Ids",
+          "type": "array"
+        },
+        "relevant_landmarks": {
+          "items": {
+            "enum": [
+              "nose",
+              "neck",
+              "left_shoulder",
+              "right_shoulder",
+              "left_elbow",
+              "right_elbow",
+              "left_wrist",
+              "right_wrist",
+              "left_hip",
+              "right_hip",
+              "left_knee",
+              "right_knee",
+              "left_ankle",
+              "right_ankle",
+              "shoulder_center",
+              "pelvis_center",
+              "hand_center"
+            ],
+            "type": "string"
+          },
+          "title": "Relevant Landmarks",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "annotations": {
+          "items": {
+            "$ref": "#/$defs/Annotation"
+          },
+          "title": "Annotations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "source_type",
+        "timestamp",
+        "interval",
+        "position_id",
+        "observation",
+        "measurement_ids",
+        "relevant_landmarks",
+        "confidence",
+        "annotations"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "address",
+            "backswing",
+            "transition",
+            "downswing",
+            "impact",
+            "follow_through",
+            "overall"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "finding_type": {
+          "enum": [
+            "strength",
+            "improvement",
+            "observation"
+          ],
+          "title": "Finding Type",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "priority": {
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "position_ids": {
+          "items": {
+            "enum": [
+              "P1",
+              "P2",
+              "P3",
+              "P4",
+              "P5",
+              "P6",
+              "P7",
+              "P8",
+              "P9",
+              "P10"
+            ],
+            "type": "string"
+          },
+          "title": "Position Ids",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "potential_causes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Potential Causes",
+          "type": "array"
+        },
+        "alternative_explanations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Alternative Explanations",
+          "type": "array"
+        },
+        "performance_effects": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Performance Effects",
+          "type": "array"
+        },
+        "recommended_correction": {
+          "title": "Recommended Correction",
+          "type": "string"
+        },
+        "drill_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Drill Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "finding_type",
+        "description",
+        "confidence",
+        "priority",
+        "position_ids",
+        "evidence_ids",
+        "potential_causes",
+        "alternative_explanations",
+        "performance_effects",
+        "recommended_correction",
+        "drill_ids"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Interval": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "minimum": 0,
+          "title": "End",
+          "type": "number"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ],
+      "title": "Interval",
+      "type": "object"
+    },
+    "Measurement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "metric_type": {
+          "title": "Metric Type",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Timestamp"
+        },
+        "interval": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Interval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "calculation_method": {
+          "title": "Calculation Method",
+          "type": "string"
+        },
+        "camera_requirements": {
+          "items": {
+            "enum": [
+              "down_the_line",
+              "face_on",
+              "other",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "title": "Camera Requirements",
+          "type": "array"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "landmark_ids": {
+          "items": {
+            "enum": [
+              "nose",
+              "neck",
+              "left_shoulder",
+              "right_shoulder",
+              "left_elbow",
+              "right_elbow",
+              "left_wrist",
+              "right_wrist",
+              "left_hip",
+              "right_hip",
+              "left_knee",
+              "right_knee",
+              "left_ankle",
+              "right_ankle",
+              "shoulder_center",
+              "pelvis_center",
+              "hand_center"
+            ],
+            "type": "string"
+          },
+          "title": "Landmark Ids",
+          "type": "array"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "source_tool_result_id": {
+          "title": "Source Tool Result Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "metric_type",
+        "name",
+        "value",
+        "unit",
+        "timestamp",
+        "interval",
+        "calculation_method",
+        "camera_requirements",
+        "confidence",
+        "landmark_ids",
+        "limitations",
+        "source_tool_result_id"
+      ],
+      "title": "Measurement",
+      "type": "object"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "Point",
+      "type": "object"
+    },
+    "Position": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "P1",
+            "P2",
+            "P3",
+            "P4",
+            "P5",
+            "P6",
+            "P7",
+            "P8",
+            "P9",
+            "P10"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Timestamp"
+        },
+        "uncertainty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Interval"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observations",
+          "type": "array"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "visible": {
+          "title": "Visible",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "timestamp",
+        "uncertainty",
+        "confidence",
+        "description",
+        "observations",
+        "evidence_ids",
+        "visible"
+      ],
+      "title": "Position",
+      "type": "object"
+    },
+    "VideoQuality": {
+      "additionalProperties": false,
+      "properties": {
+        "rating": {
+          "enum": [
+            "good",
+            "limited",
+            "poor"
+          ],
+          "title": "Rating",
+          "type": "string"
+        },
+        "limitations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Limitations",
+          "type": "array"
+        },
+        "complete_swing": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Complete Swing"
+        }
+      },
+      "required": [
+        "rating",
+        "limitations",
+        "complete_swing"
+      ],
+      "title": "VideoQuality",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "analysis_id": {
+      "title": "Analysis Id",
+      "type": "string"
+    },
+    "summary": {
+      "title": "Summary",
+      "type": "string"
+    },
+    "camera_angle": {
+      "enum": [
+        "down_the_line",
+        "face_on",
+        "other",
+        "unknown"
+      ],
+      "title": "Camera Angle",
+      "type": "string"
+    },
+    "handedness": {
+      "enum": [
+        "right",
+        "left",
+        "unknown"
+      ],
+      "title": "Handedness",
+      "type": "string"
+    },
+    "club_type": {
+      "enum": [
+        "driver",
+        "fairway_wood",
+        "hybrid",
+        "iron",
+        "wedge",
+        "unknown"
+      ],
+      "title": "Club Type",
+      "type": "string"
+    },
+    "video_quality": {
+      "$ref": "#/$defs/VideoQuality"
+    },
+    "positions": {
+      "items": {
+        "$ref": "#/$defs/Position"
+      },
+      "title": "Positions",
+      "type": "array"
+    },
+    "strengths": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Strengths",
+      "type": "array"
+    },
+    "primary_improvement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Primary Improvement"
+    },
+    "secondary_improvements": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Secondary Improvements",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "measurements": {
+      "items": {
+        "$ref": "#/$defs/Measurement"
+      },
+      "title": "Measurements",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "drills": {
+      "items": {
+        "$ref": "#/$defs/Drill"
+      },
+      "title": "Drills",
+      "type": "array"
+    },
+    "practice_focus": {
+      "title": "Practice Focus",
+      "type": "string"
+    },
+    "follow_up_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Follow Up Questions",
+      "type": "array"
+    },
+    "analysis_limitations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Analysis Limitations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "analysis_id",
+    "summary",
+    "camera_angle",
+    "handedness",
+    "club_type",
+    "video_quality",
+    "positions",
+    "strengths",
+    "primary_improvement",
+    "secondary_improvements",
+    "findings",
+    "measurements",
+    "evidence",
+    "drills",
+    "practice_focus",
+    "follow_up_questions",
+    "analysis_limitations"
+  ],
+  "title": "Report",
+  "type": "object"
+}
