@@ -2,7 +2,7 @@
 
 ## Boundaries
 
-`AstraGolf/Features/AppModel.swift` coordinates preparation, Vision, network/mock analysis and saving. Services own their work; views render typed report objects. All decoding and inference runs in dedicated actors, not on the main actor. The current local pipeline samples about 30 actual video frames per playback second, while preserving the prepared video’s captured frame resolution for hosted reads.
+`AstraGolf/Features/AppModel.swift` coordinates preparation, Vision, network/mock analysis and saving. Services own their work; views render typed report objects. All decoding and inference runs in dedicated actors, not on the main actor. The current local pipeline samples about 30 actual video frames per playback second, while preserving the prepared video’s captured frame resolution for native video reads, which the backend decodes on request.
 
 `VideoProcessingService` copies/transcodes a selected trimmed clip into MP4, checks size/timing and extracts original presentation timestamps. `PoseEstimationService` generates correctly oriented frames sequentially and runs `VNDetectHumanBodyPoseRequest`. `SwingMeasurementService` on iOS supplies geometry and display mapping. The backend measurement service calculates report metrics authoritatively and records their provenance. No custom learned models, third-party iOS packages or arbitrary drawing code are used.
 

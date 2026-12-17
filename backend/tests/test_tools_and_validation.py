@@ -69,3 +69,13 @@ def test_unknown_video_coverage_disclosed(registry, diagnostics):
     assert 'coverage is unknown' in report.analysis_limitations[-1]
     diagnostics.video_reads = []
     with pytest.raises(ReportValidationError): validate_report(report, 'test', 3, registry, diagnostics)
+
+
+def test_clip_timestamps_in_prose_are_references(registry, diagnostics):
+    report = mock_report('test', 3, SwingContext())
+    report.findings[0].description = 'Impact happens around 1.10 seconds, after the top at 0.7s.'
+    validate_report(report, 'test', 3, registry, diagnostics, simulated=True)
+    report.findings[0].description = 'Your backswing takes 0.85 seconds.'
+    with pytest.raises(ReportValidationError) as error:
+        validate_report(report, 'test', 3, registry, diagnostics, simulated=True)
+    assert 'finding demo-strength' in error.value.issues[0] and 'takes 0.85 seconds' in error.value.issues[0]

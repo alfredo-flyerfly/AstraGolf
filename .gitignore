@@ -47,3 +47,5 @@ __pycache__/
 !backend/.env.example
 evaluation-results/
 *.xcresult
+backend/diagnostics/
+*.mov

@@ -86,17 +86,27 @@ def validate_report(report: Report, analysis_id, duration, registry, diagnostics
     for d in report.drills:
         references(d.finding_ids, findings, 'finding')
     # Reject explicit numerical biomechanics in prose unless the same value exists in linked evidence.
-    numerical = re.compile(r'(-?\d+(?:\.\d+)?)\s*(?:°|degrees?\b|cm\b|inches\b|mph\b|m/s\b|%|torso lengths?\b|seconds?\b|:1\b)', re.I)
-    def check_text(text, ids):
+    # Clip times ("at 1.00 seconds") are references, not claims: allow seconds that match a report timestamp.
+    numerical = re.compile(r'(-?\d+(?:\.\d+)?)\s*(°|degrees?\b|cm\b|inches\b|mph\b|m/s\b|%|torso lengths?\b|s\b|secs?\b|seconds?\b|:1\b)', re.I)
+    times = []
+    for x in [*report.positions, *report.evidence, *report.measurements]:
+        span = getattr(x, 'interval', None) or getattr(x, 'uncertainty', None)
+        times += [t for t in (x.timestamp, span.start if span else None, span.end if span else None) if t is not None]
+    def check_text(text, ids, label):
         allowed = [measurements[m].value for e in ids if e in evidence for m in evidence[e].measurement_ids if m in measurements]
         for match in numerical.finditer(text):
             number = float(match.group(1))
-            require(any(v is not None and abs(number-v) < 0.011 for v in allowed), 'Unsupported numerical claim in coaching prose')
+            if any(v is not None and abs(number-v) < 0.011 for v in allowed):
+                continue
+            if match.group(2).lower().startswith('s') and any(abs(number-t) <= 0.02 for t in times):
+                continue
+            snippet = text[max(0, match.start()-50):match.end()+15].strip()
+            issues.append(f'Unsupported numerical claim in {label}: "…{snippet}…"')
     for f in report.findings:
-        check_text(' '.join([f.title, f.description, f.recommended_correction, *f.potential_causes, *f.alternative_explanations, *f.performance_effects]), f.evidence_ids)
+        check_text(' '.join([f.title, f.description, f.recommended_correction, *f.potential_causes, *f.alternative_explanations, *f.performance_effects]), f.evidence_ids, f'finding {f.id}')
     for e in report.evidence:
-        check_text(e.observation, [e.id])
-    check_text(report.summary+' '+report.practice_focus, list(evidence))
+        check_text(e.observation, [e.id], f'evidence {e.id}')
+    check_text(report.summary+' '+report.practice_focus, list(evidence), 'summary/practice focus')
     if not simulated:
         require(bool(diagnostics.video_reads), 'No native video read activity was returned')
         if any(read.get('coverage') == 'unknown' for read in diagnostics.video_reads):

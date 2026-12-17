@@ -1,8 +1,10 @@
 import asyncio
+import json
+import logging
 import shutil
 import tempfile
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from uuid import uuid4
 from openai import APIError
@@ -14,6 +16,8 @@ from app.services.openai_service import OpenAIService, AnalysisFailure
 from app.services.validation_service import validate_report, ReportValidationError
 from app.tools.registry import ToolRegistry
 
+log = logging.getLogger('uvicorn.error')
+
 
 @dataclass
 class Job:
@@ -21,6 +25,7 @@ class Job:
     directory: Path
     created_at: float
     task: asyncio.Task | None = None
+    rejected_reports: list = field(default_factory=list)
 
 
 class JobService:
@@ -81,12 +86,29 @@ class JobService:
                 report = mock_report(snap.analysis_id, metadata.duration, context) if config.mock else await self.provider.analyze(
                     job.directory/'video.mp4', snap.analysis_id, context, config, registry, snap.diagnostics)
                 snap.status, snap.stage = 'validating', 'Generating coaching report'
-                snap.report = validate_report(report, snap.analysis_id, metadata.duration, registry, snap.diagnostics, config.mock)
+                def check(candidate):
+                    try:
+                        return validate_report(candidate, snap.analysis_id, metadata.duration, registry, snap.diagnostics, config.mock)
+                    except ReportValidationError:
+                        job.rejected_reports.append(candidate.model_dump(mode='json'))
+                        raise
+                try:
+                    snap.report = check(report)
+                except ReportValidationError as error:
+                    if config.mock or not hasattr(self.provider, 'repair'):
+                        raise
+                    log.warning('Report %s failed validation; requesting one correction:\n  %s',
+                                snap.analysis_id[:8], '\n  '.join(error.issues))
+                    snap.diagnostics.warnings.append(f'First report rejected ({len(error.issues)} issues); one correction requested: '
+                                                     + '; '.join(error.issues)[:1500])
+                    snap.stage = 'Correcting coaching report'
+                    snap.report = check(await self.provider.repair(error.issues, snap.analysis_id, config, registry, snap.diagnostics))
                 snap.status, snap.stage = 'completed', 'Completed'
         except asyncio.CancelledError:
             snap.status, snap.stage = 'cancelled', 'Cancelled'
         except ReportValidationError as error:
             snap.diagnostics.validation_issues = error.issues
+            log.warning('Report %s rejected:\n  %s', snap.analysis_id[:8], '\n  '.join(error.issues))
             snap.status, snap.stage = 'failed', 'Report validation failed'
             snap.error = JobError(code='invalid_report', message='The report contained unsupported evidence or measurements. Retry the analysis.')
         except TimeoutError:
@@ -95,8 +117,14 @@ class JobService:
         except APIError as error:
             snap.status, snap.stage = 'failed', 'OpenAI request failed'
             status = getattr(error, 'status_code', None)
-            message = 'Check backend API credentials and model access.' if status in (401, 403, 404) else 'OpenAI could not complete the request. Check backend connectivity and quota, then retry.'
-            snap.error = JobError(code='openai_error', message=message)
+            code = getattr(error, 'code', None)
+            log.warning('OpenAI request failed: status=%s code=%s request_id=%s completed_responses=%d message=%s',
+                        status, code, getattr(error, 'request_id', None), len(snap.diagnostics.response_ids), error.message)
+            hint = ('Check backend API credentials and model access.' if status in (401, 403, 404)
+                    else 'Add API credits or raise the project budget.' if code == 'insufficient_quota'
+                    else 'OpenAI could not complete the request.')
+            detail = f"OpenAI {status or 'connection error'}{' ' + code if code else ''}: {error.message}"
+            snap.error = JobError(code='openai_error', message=f'{hint} ({detail})'[:500])
         except FileNotFoundError:
             snap.status, snap.stage = 'failed', 'Media tools unavailable'
             snap.error = JobError(code='media_tools_missing', message='Install FFmpeg and FFprobe on the backend and restart it.')
@@ -104,11 +132,34 @@ class JobService:
             snap.status, snap.stage = 'failed', 'Analysis failed'
             snap.error = JobError(code='analysis_failed', message=str(error)[:500])
         except Exception:
+            log.exception('Analysis %s failed unexpectedly', snap.analysis_id)
             snap.status, snap.stage = 'failed', 'Analysis failed'
             snap.error = JobError(code='internal_error', message='The backend could not finish this analysis. Retry, or check the backend installation.')
         finally:
             snap.diagnostics.latency_seconds = time.monotonic()-started
             shutil.rmtree(job.directory, ignore_errors=True)
+            if not config.mock:
+                d = snap.diagnostics
+                log.info('Analysis %s %s in %.1fs: %d responses, %d tool calls, %d video reads, tokens in=%d out=%d, est %s%s',
+                         snap.analysis_id[:8], snap.status, d.latency_seconds, len(d.response_ids), len(d.tool_calls), len(d.video_reads),
+                         d.input_tokens, d.output_tokens, f'${d.estimated_cost_usd:.3f}' if d.estimated_cost_usd is not None else 'n/a',
+                         f' error={snap.error.message}' if snap.error else '')
+                self.save_diagnostics(snap, job.rejected_reports)
+
+    def save_diagnostics(self, snap, rejected_reports=()):
+        if not self.settings.diagnostics_dir:
+            return
+        try:
+            directory = Path(self.settings.diagnostics_dir)
+            directory.mkdir(parents=True, exist_ok=True)
+            target = directory/f'{time.strftime("%Y%m%d-%H%M%S")}-{snap.analysis_id[:8]}.json'
+            data = snap.model_dump(mode='json')
+            if rejected_reports:
+                data['rejected_reports'] = list(rejected_reports)
+            target.write_text(json.dumps(data, indent=2))
+            log.info('Diagnostics saved to %s', target.resolve())
+        except OSError as error:
+            log.warning('Could not save diagnostics: %s', error)
 
     async def cancel(self, key):
         job = self.jobs.get(key)

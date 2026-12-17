@@ -127,3 +127,30 @@ async def test_job_timeout_and_provider_failure(video, settings):
     assert job.snapshot.status == 'failed'
     assert job.snapshot.error.code == 'timeout'
     assert not job.directory.exists()
+
+
+async def test_rejected_report_gets_one_correction_and_is_saved(video, settings, tmp_path):
+    from app.services.analysis_service import mock_report
+    settings.diagnostics_dir = str(tmp_path)
+    class Provider:
+        repairs = []
+        async def analyze(self, path, analysis_id, context, config, registry, diagnostics):
+            diagnostics.video_reads.append({'call_id': 'v', 'coverage': 'reported_frames', 'delivered_frame_timestamps': [0]})
+            diagnostics.response_ids.append('resp-1')
+            report = mock_report(analysis_id, 3, context)
+            report.findings[0].description = 'Your hips turn 45 degrees.'
+            return report
+        async def repair(self, issues, analysis_id, config, registry, diagnostics):
+            self.repairs.append(issues)
+            return mock_report(analysis_id, 3, SwingContext())
+    provider = Provider()
+    service = JobService(settings, provider)
+    config = AnalysisConfig(mock=False)
+    job = service.reserve(config)
+    (job.directory/'upload.bin').write_bytes(video.read_bytes())
+    service.start(job, SwingContext(), PoseSeries(), VideoMetadata(duration=3,width=320,height=240,nominal_fps=60,effective_fps=60), config)
+    await job.task
+    assert job.snapshot.status == 'completed', job.snapshot.error
+    assert '45 degrees' in provider.repairs[0][0]
+    saved = json.loads(next(tmp_path.glob('*.json')).read_text())
+    assert saved['rejected_reports'][0]['findings'][0]['description'] == 'Your hips turn 45 degrees.'
