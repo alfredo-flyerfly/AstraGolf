@@ -21,7 +21,7 @@ actor AnalysisAPI {
             let (data, response) = try await session.upload(for: request, fromFile: multipart)
             var job = try decode(data, response)
             jobID = job.analysis_id
-            let deadline = Date().addingTimeInterval(600)
+            let deadline = Date().addingTimeInterval(900)  // Beyond the backend's own analysis timeout.
             while !["completed", "failed", "cancelled"].contains(job.status) {
                 try Task.checkCancellation()
                 guard Date() < deadline else { throw SwingError.message("The backend is taking too long. Your video is still selected; retry when it is available.") }

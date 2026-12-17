@@ -50,6 +50,24 @@ final class SwingLabCoreTests: XCTestCase {
         let decoded = try JSONDecoder().decode(SwingReport.self, from: JSONEncoder().encode(report))
         XCTAssertEqual(decoded.evidence.first?.timestamp, 2.7)
     }
+    func testNativeReportDecodingAndBackwardCompatibility() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        var native = try JSONDecoder().decode(SwingReport.self, from: Data(contentsOf: root.appendingPathComponent("shared/fixtures/mock-report-native.json")))
+        XCTAssertEqual(native.schema_version, "1.1")
+        XCTAssertFalse(try XCTUnwrap(native.native).coach_notes.isEmpty)
+        XCTAssertEqual(native.native?.body.items.count, 8)
+        XCTAssertNoThrow(try native.validate(duration: 3))
+        native.native?.scaleTimes(by: 0.5)
+        XCTAssertEqual(native.native?.key_moments.first?.timestamp, 0.75)
+        let decoded = try JSONDecoder().decode(SwingReport.self, from: JSONEncoder().encode(native))
+        XCTAssertEqual(decoded.native?.capture.filming_tips, native.native?.capture.filming_tips)
+        XCTAssertNil(try fixture().native)  // 1.0 reports have no native block.
+        native.native = nil
+        XCTAssertThrowsError(try native.validate(duration: 3))  // 1.1 requires it.
+        // Diagnostics saved before video_execution/rounds existed still decode.
+        let old = #"{"model":"m","prompt_version":"p","schema_version":"1.0","mode":"C","reasoning_effort":"high","simulated":false,"latency_seconds":1,"response_ids":[],"input_tokens":0,"cached_input_tokens":0,"output_tokens":0,"reasoning_tokens":0,"video_reads":[],"tool_calls":[],"warnings":[],"validation_issues":[]}"#
+        XCTAssertNil(try JSONDecoder().decode(Diagnostics.self, from: Data(old.utf8)).rounds)
+    }
     func testEvidenceTimestampValidation() throws {
         var report = try fixture()
         report.evidence[0].timestamp = 9

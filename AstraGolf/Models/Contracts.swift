@@ -17,7 +17,8 @@ struct SwingContext: Codable, Sendable {
     var notes = ""
 }
 struct AnalysisConfiguration: Codable, Sendable {
-    var mode = "C"
+    /// N: Astra's native video understanding only. A/B/C: tool-assisted comparison modes.
+    var mode = "N"
     var reasoning_effort = "high"
     var mock = true
 }
@@ -139,6 +140,96 @@ struct VideoQuality: Codable, Sendable {
     let limitations: [String]
     let complete_swing: Bool?
 }
+/// A qualitative visual or audio judgment from native video analysis; `assessment` is nil when not observable.
+struct Judgment: Codable, Sendable {
+    let assessment: String?
+    let confidence: Double
+    let timestamp: Double?
+    let interval: TimeIntervalValue?
+    var seekTime: Double? { timestamp ?? interval?.start }
+}
+struct ClubObservations: Codable, Sendable {
+    let shaft_plane: Judgment
+    let clubface: Judgment
+    let club_path: Judgment
+    let low_point: Judgment
+    let strike: Judgment
+    let notes: [String]
+    var items: [(String, Judgment)] { [("Shaft plane", shaft_plane), ("Clubface", clubface), ("Club path", club_path), ("Low point", low_point), ("Strike", strike)] }
+}
+struct BodyObservations: Codable, Sendable {
+    let posture: Judgment
+    let pivot: Judgment
+    let sequencing: Judgment
+    let weight_shift: Judgment
+    let head: Judgment
+    let arms: Judgment
+    let wrists: Judgment
+    let balance: Judgment
+    let notes: [String]
+    var items: [(String, Judgment)] {
+        [("Posture", posture), ("Pivot", pivot), ("Sequencing", sequencing), ("Weight shift", weight_shift),
+         ("Head", head), ("Arms", arms), ("Wrists", wrists), ("Balance", balance)]
+    }
+}
+/// Clip-time tempo only: physical capture timing is unknown.
+struct Tempo: Codable, Sendable {
+    let takeaway_start: Double?
+    let top: Double?
+    let impact: Double?
+    let backswing_frames: Int?
+    let downswing_frames: Int?
+    let frame_basis: String
+    let backswing_to_downswing_ratio: Double?
+    let assessment: String?
+    let confidence: Double
+}
+struct KeyMoment: Codable, Sendable {
+    let label: String
+    var timestamp: Double?
+    var interval: TimeIntervalValue?
+    let inspection: String
+    let observation: String
+    let confidence: Double
+    var seekTime: Double? { timestamp ?? interval?.start }
+}
+struct PositionDetail: Codable, Sendable {
+    let position_id: String
+    let body: String
+    let club: String
+    let notes: [String]
+}
+struct CaptureAssessment: Codable, Sendable {
+    let view: String
+    let framing: String
+    let lighting_and_blur: String
+    let temporal_detail: String
+    let audio: String
+    let occlusions: [String]
+    let filming_tips: [String]
+}
+/// Report 1.1 native block: everything Astra observed beyond the 1.0 structure.
+struct NativeDetails: Codable, Sendable {
+    let coach_notes: String
+    var key_moments: [KeyMoment]
+    let position_details: [PositionDetail]
+    let club: ClubObservations
+    let body: BodyObservations
+    let ball_flight: Judgment
+    let impact_sound: Judgment
+    let tempo: Tempo
+    let capture: CaptureAssessment
+    let not_visible: [String]
+}
+extension NativeDetails {
+    /// Mock fixtures only: rescale illustrative times to the clip.
+    mutating func scaleTimes(by factor: Double) {
+        for i in key_moments.indices {
+            key_moments[i].timestamp = key_moments[i].timestamp.map { $0*factor }
+            key_moments[i].interval = key_moments[i].interval.map { TimeIntervalValue(start: $0.start*factor, end: $0.end*factor) }
+        }
+    }
+}
 struct SwingReport: Codable, Sendable {
     let schema_version: String
     var analysis_id: String
@@ -158,9 +249,12 @@ struct SwingReport: Codable, Sendable {
     let practice_focus: String
     let follow_up_questions: [String]
     let analysis_limitations: [String]
+    /// Present in schema 1.1 (native mode) reports only; older saved reports decode with nil.
+    var native: NativeDetails?
 
     func validate(duration: Double) throws {
-        guard schema_version == "1.0", duration.isFinite, duration > 0 else { throw SwingError.invalidReport }
+        guard ["1.0", "1.1"].contains(schema_version), (schema_version == "1.1") == (native != nil),
+              duration.isFinite, duration > 0 else { throw SwingError.invalidReport }
         let evidenceIDs = Set(evidence.map(\.id)), findingIDs = Set(findings.map(\.id))
         let measurementIDs = Set(measurements.map(\.id)), drillIDs = Set(drills.map(\.id))
         let positionIDs = Set(positions.map(\.id))
@@ -237,6 +331,9 @@ struct Diagnostics: Codable, Sendable {
     var tool_calls: [JSONValue] = []
     var warnings: [String] = []
     var validation_issues: [String] = []
+    /// Optional so records saved before these fields existed still decode.
+    var video_execution: String?
+    var rounds: [JSONValue]?
 }
 struct JobError: Codable, Sendable { let code: String; let message: String; let recoverable: Bool }
 struct JobSnapshot: Codable, Sendable {

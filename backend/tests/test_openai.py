@@ -40,7 +40,7 @@ async def test_client_video_and_multiple_function_calls(settings, registry, diag
         {'type': 'function_call', 'call_id': 'f1', 'name': 'get_joint_angle', 'arguments': '{"timestamp":0.2,"joint":"left_elbow"}'},
         {'type': 'function_call', 'call_id': 'f2', 'name': 'get_pose_quality', 'arguments': '{"start":0,"end":1}'}])
     fake = client([first, final_response()])
-    report = await OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(), registry, diagnostics)
+    report = await OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(mode='C'), registry, diagnostics)
     assert report.analysis_id == 'test'
     initial = fake.responses.with_raw_response.create.call_args_list[0].kwargs
     assert initial['model'] == 'gpt-6.3-astra'
@@ -68,7 +68,7 @@ async def test_budget_forces_report_instead_of_failing(settings, registry, diagn
     settings.max_tool_calls = 24 if limit == 'iterations' else 1
     call = {'type': 'function_call', 'call_id': 'f1', 'name': 'get_video_metadata', 'arguments': '{}'}
     fake = client([Response([call, {**call, 'call_id': 'f2'}]), final_response()])
-    report = await OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(), registry, diagnostics)
+    report = await OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(mode='C'), registry, diagnostics)
     assert report.analysis_id == 'test'
     final = fake.responses.with_raw_response.create.call_args_list[1].kwargs
     assert final['tool_choice'] == 'none'
@@ -83,20 +83,20 @@ async def test_tools_after_final_round_fail(settings, registry, diagnostics, vid
     call = {'type': 'function_call', 'call_id': 'f1', 'name': 'get_video_metadata', 'arguments': '{}'}
     fake = client([Response([call]), Response([{**call, 'call_id': 'f2'}])])
     with pytest.raises(AnalysisFailure, match='kept requesting'):
-        await OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(), registry, diagnostics)
+        await OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(mode='C'), registry, diagnostics)
 
 
 @pytest.mark.parametrize('response', [Response([], status='incomplete'), Response([{'type':'message','content':[{'type':'refusal','refusal':'No'}]}])])
 async def test_incomplete_and_refusal(settings, registry, diagnostics, video, response):
     fake = client([response])
     with pytest.raises(AnalysisFailure):
-        await OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(), registry, diagnostics)
+        await OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(mode='C'), registry, diagnostics)
 
 
 async def test_provider_failure_cleanup(settings, registry, diagnostics, video):
     fake = client([RuntimeError('upstream unavailable')])
     with pytest.raises(RuntimeError):
-        await OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(), registry, diagnostics)
+        await OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(mode='C'), registry, diagnostics)
 
 
 async def test_cancel_cleanup(settings, registry, diagnostics, video):
@@ -105,7 +105,7 @@ async def test_cancel_cleanup(settings, registry, diagnostics, video):
         event.set()
         await asyncio.sleep(60)
     fake = client(wait)
-    task = asyncio.create_task(OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(), registry, diagnostics))
+    task = asyncio.create_task(OpenAIService(settings, fake).analyze(video, 'test', SwingContext(), AnalysisConfig(mode='C'), registry, diagnostics))
     await event.wait()
     task.cancel()
     with pytest.raises(asyncio.CancelledError): await task
@@ -139,7 +139,7 @@ async def test_official_sdk_serializes_client_video(settings, registry, diagnost
         assert [f['timestamp_seconds'] for f in item['output']['frames']] == pytest.approx([8/30, 11/30], abs=1e-6)
         return httpx.Response(200, json=final_response().data)
     async with AsyncOpenAI(api_key='test-only', http_client=httpx.AsyncClient(transport=httpx.MockTransport(handle))) as sdk:
-        report = await OpenAIService(settings, sdk).analyze(video, 'test', SwingContext(), AnalysisConfig(), registry, diagnostics)
+        report = await OpenAIService(settings, sdk).analyze(video, 'test', SwingContext(), AnalysisConfig(mode='C'), registry, diagnostics)
     assert report.analysis_id == 'test'
     assert diagnostics.video_reads[-1]['delivered_frame_timestamps'] == pytest.approx([8/30, 11/30], abs=1e-6)
     assert [r.url.path for r in requests] == ['/v1/responses', '/v1/responses']
@@ -166,7 +166,7 @@ async def test_repair_continues_conversation_without_tools(settings, registry, d
     diagnostics.response_ids = ['resp-final']
     fake = client([final_response()])
     report = await OpenAIService(settings, fake).repair(['Unsupported numerical claim in finding f1: "…45 degrees…"'],
-                                                        'test', AnalysisConfig(), registry, diagnostics)
+                                                        'test', AnalysisConfig(mode='C'), registry, diagnostics)
     assert report.analysis_id == 'test'
     request = fake.responses.with_raw_response.create.call_args.kwargs
     assert request['previous_response_id'] == 'resp-final' and request['tool_choice'] == 'none'

@@ -8,7 +8,122 @@ class ReportValidationError(ValueError):
         super().__init__('; '.join(issues[:6]))
 
 
-def validate_report(report: Report, analysis_id, duration, registry, diagnostics, simulated=False):
+CLAMP = 0.1  # Seconds past the clip end treated as rounding and clamped to the end.
+
+
+def tidy_native(report, analysis_id, duration, warnings):
+    """Native mode: fix cosmetic problems in place, with a warning each, instead of failing a paid run.
+
+    Left for validate_report (and the one correction round): duplicate IDs, timestamps well outside the clip,
+    non-chronological positions, evidence without time, findings without any valid evidence.
+    """
+    notes = []
+    def note(message):
+        if message not in notes:
+            notes.append(message)
+    if report.analysis_id != analysis_id:
+        report.analysis_id = analysis_id
+        note('analysis_id corrected')
+    def clamp(value):
+        return duration if value is not None and duration < value <= duration+CLAMP else value
+    def fix_time(item, span_field, label, drop_far=False):
+        before = item.timestamp
+        item.timestamp = clamp(item.timestamp)
+        span = getattr(item, span_field)
+        if span:
+            span.start, span.end = clamp(span.start), clamp(span.end)
+            if drop_far and span.end > duration:
+                setattr(item, span_field, None)
+                note(f'{label}: interval outside the clip removed')
+            elif item.timestamp is not None and not span.start <= item.timestamp <= span.end:
+                span.start, span.end = min(span.start, item.timestamp), max(span.end, item.timestamp)
+                note(f'{label}: interval widened to include its timestamp')
+        if drop_far and item.timestamp is not None and item.timestamp > duration:
+            item.timestamp = None
+            note(f'{label}: timestamp outside the clip removed')
+        elif before != item.timestamp:
+            note(f'{label}: timestamp just past the clip end clamped')
+    if report.measurements:
+        report.measurements = []
+        note('measurements removed (no measurement tools ran)')
+    for e in report.evidence:
+        if e.measurement_ids or e.relevant_landmarks or e.source_type != 'native_video':
+            e.measurement_ids, e.relevant_landmarks, e.source_type = [], [], 'native_video'
+            note('evidence set to native_video without measurement or landmark links')
+        kept = [a.model_copy(update={'landmarks': []}) for a in e.annotations if a.points]
+        minimum = {'line': 2, 'reference_line': 2, 'angle': 3}
+        kept = [a for a in kept if len(a.points) >= minimum.get(a.kind, 1)]
+        if len(kept) != len(e.annotations) or any(a.landmarks for a in e.annotations):
+            note('annotations without usable points or with landmark links removed')
+        e.annotations = kept
+        fix_time(e, 'interval', 'evidence')
+    order = sorted(report.positions, key=lambda p: int(p.id[1:]))
+    if order != report.positions:
+        report.positions = order
+        note('positions reordered P1 to P10')
+    for p in report.positions:
+        fix_time(p, 'uncertainty', 'position')
+        if p.visible != (p.timestamp is not None):
+            p.visible = p.timestamp is not None
+            note('position visible flag matched to its timestamp')
+    positions = {p.id for p in report.positions}
+    evidence = {e.id for e in report.evidence}
+    drills = {d.id for d in report.drills}
+    findings = {f.id: f for f in report.findings}
+    def keep(ids, known, label):
+        kept = [i for i in ids if i in known]
+        if len(kept) != len(ids):
+            note(f'unknown {label} references removed')
+        return kept
+    for p in report.positions:
+        p.evidence_ids = keep(p.evidence_ids, evidence, 'evidence')
+    for e in report.evidence:
+        if e.position_id is not None and e.position_id not in positions:
+            e.position_id = None
+            note('unknown position references removed')
+    for f in report.findings:
+        f.evidence_ids = keep(f.evidence_ids, evidence, 'evidence')
+        f.position_ids = keep(f.position_ids, positions, 'position')
+        f.drill_ids = keep(f.drill_ids, drills, 'drill')
+    for d in report.drills:
+        d.finding_ids = keep(d.finding_ids, findings, 'finding')
+    def of_type(ids, kind):
+        kept = [i for i in ids if i in findings and findings[i].finding_type == kind]
+        if len(kept) != len(ids):
+            note(f'{kind} list entries that are not {kind} findings removed')
+        return kept
+    report.strengths = of_type(report.strengths, 'strength')
+    report.secondary_improvements = of_type(report.secondary_improvements, 'improvement')
+    if report.primary_improvement is not None and not of_type([report.primary_improvement], 'improvement'):
+        report.primary_improvement = None
+    native = getattr(report, 'native', None)
+    if native is not None:
+        details = [d for d in native.position_details if d.position_id in positions]
+        if len(details) != len(native.position_details):
+            note('position details for unreported positions removed')
+        native.position_details = details
+        for m in native.key_moments:
+            fix_time(m, 'interval', 'key moment', drop_far=True)
+        judgments = [native.ball_flight, native.impact_sound,
+                     *(getattr(native.club, k) for k in ('shaft_plane', 'clubface', 'club_path', 'low_point', 'strike')),
+                     *(getattr(native.body, k) for k in ('posture', 'pivot', 'sequencing', 'weight_shift', 'head', 'arms', 'wrists', 'balance'))]
+        for j in judgments:
+            fix_time(j, 'interval', 'observation', drop_far=True)
+        tempo = native.tempo
+        for name in ('takeaway_start', 'top', 'impact'):
+            value = clamp(getattr(tempo, name))
+            if value is not None and value > duration:
+                value = None
+                note('tempo time outside the clip removed')
+            setattr(tempo, name, value)
+    for message in notes:
+        warnings.append('Report cleanup: '+message+'.')
+    return report
+
+
+def validate_report(report: Report, analysis_id, duration, registry, diagnostics, simulated=False, native=False):
+    if native:
+        tidy_native(report, analysis_id, duration, diagnostics.warnings)
     issues = []
     def require(condition, message):
         if not condition:
@@ -47,7 +162,7 @@ def validate_report(report: Report, analysis_id, duration, registry, diagnostics
         require(key not in findings or findings[key].finding_type == 'strength', 'Strength ID is not a strength')
     for key in report.secondary_improvements + ([report.primary_improvement] if report.primary_improvement else []):
         require(key not in findings or findings[key].finding_type == 'improvement', 'Improvement ID is not an improvement')
-    for m in report.measurements:
+    for m in report.measurements if not native else ():
         timing(m)
         actual = registry.measurements.get(m.id)
         require(actual is not None and actual.model_dump() == m.model_dump(), 'Unsupported numerical claim or altered measurement: '+m.id)
@@ -66,7 +181,7 @@ def validate_report(report: Report, analysis_id, duration, registry, diagnostics
                     end = e.interval.end if e.interval else e.timestamp
                     if m.timestamp is not None and start is not None:
                         require(start-0.075 <= m.timestamp <= end+0.075, 'Measurement evidence timestamp mismatch')
-        if e.source_type == 'pose_tracking' or any(a.landmarks for a in e.annotations):
+        if not native and (e.source_type == 'pose_tracking' or any(a.landmarks for a in e.annotations)):
             time = e.timestamp if e.timestamp is not None else e.interval.start
             frame = registry.engine.nearest(time)
             landmarks = registry.engine.landmarks(frame)
@@ -102,12 +217,18 @@ def validate_report(report: Report, analysis_id, duration, registry, diagnostics
                 continue
             snippet = text[max(0, match.start()-50):match.end()+15].strip()
             issues.append(f'Unsupported numerical claim in {label}: "…{snippet}…"')
-    for f in report.findings:
+    for f in report.findings if not native else ():
         check_text(' '.join([f.title, f.description, f.recommended_correction, *f.potential_causes, *f.alternative_explanations, *f.performance_effects]), f.evidence_ids, f'finding {f.id}')
-    for e in report.evidence:
-        check_text(e.observation, [e.id], f'evidence {e.id}')
-    check_text(report.summary+' '+report.practice_focus, list(evidence), 'summary/practice focus')
-    if not simulated:
+    if not native:
+        for e in report.evidence:
+            check_text(e.observation, [e.id], f'evidence {e.id}')
+        check_text(report.summary+' '+report.practice_focus, list(evidence), 'summary/practice focus')
+    if not simulated and native and not diagnostics.video_reads:
+        # Hosted video can be watched from the input reference alone, without explicit video_read calls.
+        message = 'No video_read calls were reported; Astra analyzed the clip from the video input itself.'
+        if message not in diagnostics.warnings:
+            diagnostics.warnings.append(message)
+    elif not simulated:
         require(bool(diagnostics.video_reads), 'No native video read activity was returned')
         if any(read.get('coverage') == 'unknown' for read in diagnostics.video_reads):
             limitation = 'Some hosted video-read outputs did not expose delivered frames; exact visual coverage is unknown.'

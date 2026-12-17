@@ -12,7 +12,7 @@ from pydantic import ValidationError
 from app.models.contracts import Diagnostics, JobSnapshot, JobError
 from app.services.video_service import probe, prepare_mp4
 from app.services.analysis_service import mock_report
-from app.services.openai_service import OpenAIService, AnalysisFailure
+from app.services.openai_service import OpenAIService, AnalysisFailure, prompt_version
 from app.services.validation_service import validate_report, ReportValidationError
 from app.tools.registry import ToolRegistry
 
@@ -52,7 +52,9 @@ class JobService:
         directory = Path(tempfile.mkdtemp(prefix='swinglab-'))
         snapshot = JobSnapshot(analysis_id=key, status='queued', stage='Preparing video',
                                diagnostics=Diagnostics(model=self.settings.openai_model, mode=config.mode,
-                                                       reasoning_effort=config.reasoning_effort, simulated=config.mock))
+                                                       reasoning_effort=config.reasoning_effort, simulated=config.mock,
+                                                       prompt_version=prompt_version(config),
+                                                       schema_version='1.1' if config.mode == 'N' else '1.0'))
         job = Job(snapshot, directory, time.monotonic())
         self.jobs[key] = job
         return job
@@ -83,12 +85,14 @@ class JobService:
                 # Original capture timing cannot be independently verified from a playback export.
                 registry = ToolRegistry(poses, metadata, context, config.mode)
                 snap.status, snap.stage = 'analyzing', 'Reviewing swing mechanics'
-                report = mock_report(snap.analysis_id, metadata.duration, context) if config.mock else await self.provider.analyze(
+                native = config.mode == 'N'
+                report = mock_report(snap.analysis_id, metadata.duration, context, native) if config.mock else await self.provider.analyze(
                     job.directory/'video.mp4', snap.analysis_id, context, config, registry, snap.diagnostics)
                 snap.status, snap.stage = 'validating', 'Generating coaching report'
                 def check(candidate):
                     try:
-                        return validate_report(candidate, snap.analysis_id, metadata.duration, registry, snap.diagnostics, config.mock)
+                        return validate_report(candidate, snap.analysis_id, metadata.duration, registry, snap.diagnostics,
+                                               config.mock, native)
                     except ReportValidationError:
                         job.rejected_reports.append(candidate.model_dump(mode='json'))
                         raise
@@ -128,7 +132,15 @@ class JobService:
         except FileNotFoundError:
             snap.status, snap.stage = 'failed', 'Media tools unavailable'
             snap.error = JobError(code='media_tools_missing', message='Install FFmpeg and FFprobe on the backend and restart it.')
-        except (ValueError, ValidationError, AnalysisFailure) as error:
+        except ValidationError as error:
+            snap.status, snap.stage = 'failed', 'Analysis failed'
+            message = str(error)
+            if error.title in ('Report', 'NativeReport'):
+                log.warning('Analysis %s returned an unreadable report: %s', snap.analysis_id[:8], error)
+                saved = ' The raw report text is kept in the backend diagnostics file.' if snap.diagnostics._archive['report_texts'] else ''
+                message = f'The report did not match the schema ({error.error_count()} errors).{saved} {message}'
+            snap.error = JobError(code='analysis_failed', message=message[:500])
+        except (ValueError, AnalysisFailure) as error:
             snap.status, snap.stage = 'failed', 'Analysis failed'
             snap.error = JobError(code='analysis_failed', message=str(error)[:500])
         except Exception:
@@ -138,10 +150,12 @@ class JobService:
         finally:
             snap.diagnostics.latency_seconds = time.monotonic()-started
             shutil.rmtree(job.directory, ignore_errors=True)
+            if not config.mock and hasattr(self.provider, 'release'):
+                await self.provider.release(snap.analysis_id, snap.diagnostics)
             if not config.mock:
                 d = snap.diagnostics
-                log.info('Analysis %s %s in %.1fs: %d responses, %d tool calls, %d video reads, tokens in=%d out=%d, est %s%s',
-                         snap.analysis_id[:8], snap.status, d.latency_seconds, len(d.response_ids), len(d.tool_calls), len(d.video_reads),
+                log.info('Analysis %s (mode %s, %s video) %s in %.1fs: %d responses, %d tool calls, %d video reads, tokens in=%d out=%d, est %s%s',
+                         snap.analysis_id[:8], d.mode, d.video_execution or '-', snap.status, d.latency_seconds, len(d.response_ids), len(d.tool_calls), len(d.video_reads),
                          d.input_tokens, d.output_tokens, f'${d.estimated_cost_usd:.3f}' if d.estimated_cost_usd is not None else 'n/a',
                          f' error={snap.error.message}' if snap.error else '')
                 self.save_diagnostics(snap, job.rejected_reports)
@@ -156,6 +170,8 @@ class JobService:
             data = snap.model_dump(mode='json')
             if rejected_reports:
                 data['rejected_reports'] = list(rejected_reports)
+            # Everything the API returned except media: requests, raw responses and report texts.
+            data['api_archive'] = snap.diagnostics._archive
             target.write_text(json.dumps(data, indent=2))
             log.info('Diagnostics saved to %s', target.resolve())
         except OSError as error:

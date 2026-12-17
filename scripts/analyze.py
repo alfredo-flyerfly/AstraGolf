@@ -54,7 +54,7 @@ def parser():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('video', type=Path)
     p.add_argument('--base-url', default='http://localhost:8000')
-    p.add_argument('--mode', choices=['A', 'B', 'C'], default='C')
+    p.add_argument('--mode', choices=['N', 'A', 'B', 'C'], default='N', help='N native video only (default); A/B/C tool-assisted.')
     p.add_argument('--effort', choices=['low', 'medium', 'high', 'xhigh', 'max'], default='high')
     p.add_argument('--live', action='store_true', help='Send video to OpenAI and incur API usage. Default is a simulated report.')
     p.add_argument('--poses', type=Path, help='PoseSeries JSON or app-exported SavedSwing JSON. Must match this exact trimmed video.')

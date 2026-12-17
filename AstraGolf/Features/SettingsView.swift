@@ -14,13 +14,15 @@ struct SettingsView: View {
             }
             Section("Experiment") {
                 Picker("Analysis mode",selection:$settings.mode) {
-                    Text("A · Native video").tag("A")
+                    Text("N · Native video only (Astra)").tag("N")
+                    Text("A · Native video + timing tools").tag("A")
                     Text("B · Video + measurements").tag("B")
                     Text("C · Full coaching tools").tag("C")
                 }
                 Picker("Reasoning effort",selection:$settings.reasoning) {
                     ForEach(["low","medium","high","xhigh","max"],id: \.self) { Text($0.capitalized).tag($0) }
                 }
+                Text(settings.mode == "N" ? "Astra watches the clip with its own video understanding: no measurement tools, skeleton data or coaching library." : "Comparison mode: Astra works with the backend's function tools.").font(.caption).foregroundStyle(.secondary)
                 Text("Each live run analyzes one mode only. Reanalysis starts a new request and may incur additional cost.").font(.caption).foregroundStyle(.secondary)
             }
             Section("Last analysis") {

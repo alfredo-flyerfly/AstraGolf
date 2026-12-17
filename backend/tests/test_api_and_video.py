@@ -145,7 +145,7 @@ async def test_rejected_report_gets_one_correction_and_is_saved(video, settings,
             return mock_report(analysis_id, 3, SwingContext())
     provider = Provider()
     service = JobService(settings, provider)
-    config = AnalysisConfig(mock=False)
+    config = AnalysisConfig(mode='C', mock=False)
     job = service.reserve(config)
     (job.directory/'upload.bin').write_bytes(video.read_bytes())
     service.start(job, SwingContext(), PoseSeries(), VideoMetadata(duration=3,width=320,height=240,nominal_fps=60,effective_fps=60), config)

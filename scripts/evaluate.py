@@ -29,11 +29,15 @@ def metrics(snapshot):
 async def main():
     p = parser()
     p.description = __doc__
+    p.add_argument('--modes', default='N,A,B,C', help='Comma-separated modes to compare. With --live, one paid run each.')
     args = p.parse_args()
+    modes = [m.strip() for m in args.modes.split(',') if m.strip()]
+    if not set(modes) <= {'N', 'A', 'B', 'C'}:
+        p.error('--modes accepts N, A, B and C')
     destination = args.output.parent
     destination.mkdir(parents=True, exist_ok=True)
     summary = {}
-    for mode in ('A', 'B', 'C'):
+    for mode in modes:
         snapshot = await run(args.video, args.base_url, mode, args.effort, args.live, args.poses, args.context)
         (destination/f'mode-{mode}.json').write_text(json.dumps(snapshot, indent=2)+'\n')
         summary[mode] = metrics(snapshot)

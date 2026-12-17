@@ -41,18 +41,25 @@ struct ResultsView: View {
                     }
                 }
                 Text(report.summary).font(.title3)
+                if let native = report.native { coachNotes(native) }
                 if let primary = report.findings.first(where: { $0.id == report.primary_improvement }) {
                     findingSection("Primary improvement", findings: [primary])
                 }
                 findingSection("Strengths", findings: report.findings.filter { report.strengths.contains($0.id) })
                 findingSection("Secondary improvements", findings: report.findings.filter { report.secondary_improvements.contains($0.id) })
                 findingSection("Other observations", findings: report.findings.filter { !report.strengths.contains($0.id) && !report.secondary_improvements.contains($0.id) && $0.id != report.primary_improvement })
+                if let native = report.native { nativeObservations(native) }
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Swing positions").font(.title2.bold())
                     ForEach(report.positions) { position in
                         DisclosureGroup {
                             Text(position.description)
                             ForEach(position.observations, id: \.self) { Text($0).font(.subheadline) }
+                            ForEach(Array((report.native?.position_details ?? []).filter { $0.position_id == position.id }.enumerated()), id: \.offset) { _, detail in
+                                if !detail.body.isEmpty { Text("Body: \(detail.body)").font(.subheadline) }
+                                if !detail.club.isEmpty { Text("Club: \(detail.club)").font(.subheadline) }
+                                ForEach(detail.notes, id: \.self) { Text($0).font(.subheadline).foregroundStyle(.secondary) }
+                            }
                             Text("Confidence: \(confidence(position.confidence))").font(.caption).foregroundStyle(.secondary)
                             if let uncertainty = position.uncertainty { Text(String(format:"Timing interval: %.3f–%.3f s",uncertainty.start,uncertainty.end)).font(.caption) }
                             if let time = position.timestamp { Button("View this position") { seek(time) } }
@@ -60,6 +67,7 @@ struct ResultsView: View {
                         } label: { Text("\(position.id) · \(position.visible ? "Visible" : "Not identified")") }
                     }
                 }
+                if report.native == nil || !report.measurements.isEmpty {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Measurements").font(.title2.bold())
                     if report.measurements.isEmpty { Text("No supported numerical measurements in this report.").foregroundStyle(.secondary) }
@@ -77,6 +85,7 @@ struct ResultsView: View {
                             }
                         }
                     }
+                }
                 }
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Practice plan").font(.title2.bold())
@@ -98,6 +107,7 @@ struct ResultsView: View {
                     ForEach(report.video_quality.limitations + report.analysis_limitations + saved.poses.warnings, id: \.self) { Text($0).font(.subheadline).foregroundStyle(.secondary) }
                     ForEach(report.follow_up_questions,id: \.self) { Text($0).font(.subheadline) }
                 }
+                if let native = report.native { captureSection(native) }
                 DisclosureGroup("Analysis diagnostics") { DiagnosticsView(diagnostics: saved.diagnostics) }
                 if let exportURL { ShareLink("Export analysis JSON", item: exportURL) }
                 if let error { Text(error).foregroundStyle(.red) }
@@ -127,6 +137,94 @@ struct ResultsView: View {
                         }.font(.subheadline)
                     }.padding().frame(maxWidth:.infinity,alignment:.leading).background(.teal.opacity(0.06),in:RoundedRectangle(cornerRadius:14))
                 }
+            }
+        }
+    }
+    private func coachNotes(_ native: NativeDetails) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Coach's notes", systemImage: "quote.bubble").font(.headline)
+            Text(native.coach_notes)
+        }.padding().frame(maxWidth: .infinity, alignment: .leading).background(.teal.opacity(0.08), in: RoundedRectangle(cornerRadius: 14))
+    }
+    @ViewBuilder private func nativeObservations(_ native: NativeDetails) -> some View {
+        if !native.key_moments.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Key moments").font(.title2.bold())
+                ForEach(Array(native.key_moments.enumerated()), id: \.offset) { _, moment in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Button {
+                            if let time = moment.seekTime { seek(time) }
+                        } label: {
+                            Label("\(moment.label)\(moment.seekTime.map { String(format: " · %.2fs", $0) } ?? "")", systemImage: "play.circle").font(.headline)
+                        }.disabled(moment.seekTime == nil)
+                        Text(moment.observation)
+                        Text("\(moment.inspection) · Confidence: \(confidence(moment.confidence))").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Tempo").font(.title2.bold())
+            tempoView(native.tempo)
+        }
+        judgmentSection("Club", items: native.club.items, notes: native.club.notes)
+        judgmentSection("Body", items: native.body.items, notes: native.body.notes)
+        judgmentSection("Ball flight & impact sound", items: [("Ball flight", native.ball_flight), ("Impact sound", native.impact_sound)], notes: [])
+    }
+    @ViewBuilder private func tempoView(_ tempo: Tempo) -> some View {
+        let marks: [(String, Double?)] = [("Takeaway", tempo.takeaway_start), ("Top", tempo.top), ("Impact", tempo.impact)]
+        HStack {
+            ForEach(marks, id: \.0) { label, time in
+                Button {
+                    if let time { seek(time) }
+                } label: {
+                    VStack { Text(label).font(.caption.bold()); Text(time.map { String(format: "%.2fs", $0) } ?? "—").font(.caption2) }
+                        .padding(8).background(.teal.opacity(0.12), in: RoundedRectangle(cornerRadius: 8))
+                }.disabled(time == nil)
+            }
+        }
+        if tempo.backswing_frames != nil || tempo.downswing_frames != nil {
+            Text("Backswing \(tempo.backswing_frames.map(String.init) ?? "?") frames · Downswing \(tempo.downswing_frames.map(String.init) ?? "?") frames")
+        }
+        if let ratio = tempo.backswing_to_downswing_ratio { Text("Clip-time ratio \(ratio.formatted(.number.precision(.fractionLength(1)))) : 1") }
+        if let assessment = tempo.assessment { Text(assessment).font(.subheadline) }
+        Text("\(tempo.frame_basis) Clip time, not real-world seconds. Confidence: \(confidence(tempo.confidence))").font(.caption).foregroundStyle(.secondary)
+    }
+    private func judgmentSection(_ title: String, items: [(String, Judgment)], notes: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title).font(.title2.bold())
+            ForEach(items, id: \.0) { label, judgment in
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack {
+                        Text(label).font(.headline)
+                        Spacer()
+                        if let time = judgment.seekTime {
+                            Button { seek(time) } label: { Label(String(format: "%.2fs", time), systemImage: "play.circle").font(.caption) }
+                        }
+                    }
+                    Text(judgment.assessment ?? "Not observable in this video.").foregroundStyle(judgment.assessment == nil ? .secondary : .primary)
+                    if judgment.assessment != nil { Text("Confidence: \(confidence(judgment.confidence))").font(.caption).foregroundStyle(.secondary) }
+                }
+            }
+            ForEach(notes, id: \.self) { Text($0).font(.subheadline) }
+        }
+    }
+    private func captureSection(_ native: NativeDetails) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Camera & capture").font(.title2.bold())
+            let capture = native.capture
+            ForEach([("View", capture.view), ("Framing", capture.framing), ("Lighting & blur", capture.lighting_and_blur),
+                     ("Temporal detail", capture.temporal_detail), ("Audio", capture.audio)], id: \.0) { label, text in
+                Text("\(label): ").bold() + Text(text)
+            }.font(.subheadline)
+            ForEach(capture.occlusions, id: \.self) { Text("Occluded: \($0)").font(.subheadline).foregroundStyle(.secondary) }
+            if !native.not_visible.isEmpty {
+                Text("Could not see").font(.headline).padding(.top, 4)
+                ForEach(native.not_visible, id: \.self) { Text($0).font(.subheadline).foregroundStyle(.secondary) }
+            }
+            if !capture.filming_tips.isEmpty {
+                Text("Filming tips").font(.headline).padding(.top, 4)
+                ForEach(capture.filming_tips, id: \.self) { Text($0).font(.subheadline) }
             }
         }
     }
@@ -171,7 +269,7 @@ struct DiagnosticsView: View {
             Text("Prompt: \(diagnostics.prompt_version) · Schema: \(diagnostics.schema_version)")
             Text(String(format:"Analysis latency: %.1f s",diagnostics.latency_seconds))
             Text("Tokens: \(diagnostics.input_tokens) input · \(diagnostics.output_tokens) output · \(diagnostics.reasoning_tokens) reasoning")
-            Text("Video reads: \(diagnostics.video_reads.count) · Analytical calls: \(diagnostics.tool_calls.count)")
+            Text("Video reads: \(diagnostics.video_reads.count)\(diagnostics.video_execution.map { " (\($0))" } ?? "") · Analytical calls: \(diagnostics.tool_calls.count)\(diagnostics.rounds.map { " · API rounds: \($0.count)" } ?? "")")
             Text(diagnostics.estimated_cost_usd.map { String(format:"Estimated API cost: $%.4f",$0) } ?? "API cost unavailable; configure pricing on the backend.")
             ForEach(diagnostics.warnings,id: \.self) { Text($0).foregroundStyle(.orange) }
         }.font(.caption).frame(maxWidth:.infinity,alignment:.leading)

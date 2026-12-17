@@ -1,6 +1,6 @@
 """Versioned wire contract. Coordinates: oriented image, top-left, x/right y/down."""
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
 Finite = Annotated[float, Field(allow_inf_nan=False)]
 Time = Annotated[Finite, Field(ge=0)]
@@ -30,7 +30,8 @@ class SwingContext(Model):
 
 
 class AnalysisConfig(Model):
-    mode: Literal['A', 'B', 'C'] = 'C'
+    # N: native video only (no function tools, poses or library). A/B/C: tool-assisted comparison modes.
+    mode: Literal['N', 'A', 'B', 'C'] = 'N'
     reasoning_effort: Literal['low', 'medium', 'high', 'xhigh', 'max'] = 'high'
     mock: bool = False
 
@@ -199,6 +200,93 @@ class Report(Model):
     analysis_limitations: list[str]
 
 
+class Judgment(Model):
+    """A qualitative visual/audio judgment. assessment is null when it could not be observed."""
+    assessment: str | None
+    confidence: Confidence
+    timestamp: Time | None
+    interval: Interval | None
+
+
+class ClubObservations(Model):
+    shaft_plane: Judgment
+    clubface: Judgment
+    club_path: Judgment
+    low_point: Judgment
+    strike: Judgment
+    notes: list[str]
+
+
+class BodyObservations(Model):
+    posture: Judgment
+    pivot: Judgment
+    sequencing: Judgment
+    weight_shift: Judgment
+    head: Judgment
+    arms: Judgment
+    wrists: Judgment
+    balance: Judgment
+    notes: list[str]
+
+
+class Tempo(Model):
+    """Clip-time tempo only: physical capture timing is unknown."""
+    takeaway_start: Time | None
+    top: Time | None
+    impact: Time | None
+    backswing_frames: int | None = Field(ge=0, le=10000)
+    downswing_frames: int | None = Field(ge=0, le=10000)
+    frame_basis: str
+    backswing_to_downswing_ratio: Finite | None
+    assessment: str | None
+    confidence: Confidence
+
+
+class KeyMoment(Model):
+    label: str
+    timestamp: Time | None
+    interval: Interval | None
+    inspection: str
+    observation: str
+    confidence: Confidence
+
+
+class PositionDetail(Model):
+    position_id: PositionID
+    body: str
+    club: str
+    notes: list[str]
+
+
+class CaptureAssessment(Model):
+    view: str
+    framing: str
+    lighting_and_blur: str
+    temporal_detail: str
+    audio: str
+    occlusions: list[str]
+    filming_tips: list[str]
+
+
+class NativeDetails(Model):
+    coach_notes: str
+    key_moments: list[KeyMoment]
+    position_details: list[PositionDetail]
+    club: ClubObservations
+    body: BodyObservations
+    ball_flight: Judgment
+    impact_sound: Judgment
+    tempo: Tempo
+    capture: CaptureAssessment
+    not_visible: list[str]
+
+
+class NativeReport(Report):
+    """Report 1.1: the 1.0 structure plus everything native video analysis can observe."""
+    schema_version: Literal['1.1']
+    native: NativeDetails
+
+
 class Diagnostics(Model):
     model: str
     prompt_version: str = 'swing-coach-1.0'
@@ -217,6 +305,11 @@ class Diagnostics(Model):
     tool_calls: list[dict] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
     validation_issues: list[str] = Field(default_factory=list)
+    video_execution: str | None = None
+    rounds: list[dict] = Field(default_factory=list)
+    # Full non-media API record (requests, raw responses, report texts). Saved to the diagnostics
+    # file only: too large for the polled job snapshot.
+    _archive: dict = PrivateAttr(default_factory=lambda: {'requests': [], 'responses': [], 'report_texts': []})
 
 
 class JobError(Model):
@@ -229,6 +322,6 @@ class JobSnapshot(Model):
     analysis_id: str
     status: Literal['queued', 'preparing', 'analyzing', 'validating', 'completed', 'failed', 'cancelled']
     stage: str
-    report: Report | None = None
+    report: NativeReport | Report | None = None
     diagnostics: Diagnostics
     error: JobError | None = None

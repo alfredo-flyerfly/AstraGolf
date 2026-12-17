@@ -9,11 +9,15 @@ class Settings(BaseSettings):
     openai_api_key: str = ''
     openai_model: str = 'gpt-6.3-astra'
     openai_reasoning_effort: Literal['low', 'medium', 'high', 'xhigh', 'max'] = 'high'
-    analysis_timeout_seconds: float = Field(180, ge=1, le=1800)
-    request_timeout_seconds: float = Field(90, ge=1, le=600)
+    # Generous: a timed-out OpenAI request is still billed, and its report is lost.
+    analysis_timeout_seconds: float = Field(780, ge=1, le=1800)
+    request_timeout_seconds: float = Field(600, ge=1, le=900)
+    # Native mode (N) video execution: server = OpenAI decodes the uploaded file (hosted video_read);
+    # client = this backend decodes the frames the model asks for (guaranteed real 60 fps frames).
+    native_video_execution: Literal['server', 'client'] = 'server'
     max_tool_calls: int = Field(24, ge=1, le=100)
     max_analysis_iterations: int = Field(12, ge=1, le=30)
-    max_output_tokens: int = Field(12000, ge=100, le=32000)
+    max_output_tokens: int = Field(32000, ge=100, le=64000)
     max_frames_per_video_read: int = Field(120, ge=1, le=600)
     max_video_duration_seconds: float = Field(12, ge=2, le=60)
     max_video_size_mb: int = Field(50, ge=1, le=200)

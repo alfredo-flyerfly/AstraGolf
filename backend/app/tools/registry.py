@@ -109,7 +109,7 @@ class ToolRegistry:
     @property
     def names(self):
         base = ['get_video_metadata', 'get_frame_metadata']
-        if self.mode != 'A':
+        if self.mode not in ('A', 'N'):
             base += ['get_pose_at_time', 'get_pose_series', 'get_joint_angle', 'get_landmark_displacement',
                      'get_measurement_series', 'get_pose_quality', 'get_tempo']
         if self.mode == 'C':

@@ -1,0 +1,391 @@
+{
+  "schema_version": "1.1",
+  "analysis_id": "00000000-0000-0000-0000-000000000001",
+  "summary": "SIMULATED REPORT — your uploaded swing has not been assessed. This fixture demonstrates evidence navigation, coaching cards and drills.",
+  "camera_angle": "unknown",
+  "handedness": "unknown",
+  "club_type": "unknown",
+  "video_quality": {
+    "rating": "limited",
+    "limitations": [
+      "Mock fixture; recording quality was not assessed."
+    ],
+    "complete_swing": null
+  },
+  "positions": [
+    {
+      "id": "P1",
+      "timestamp": 0.1,
+      "uncertainty": null,
+      "confidence": 0.0,
+      "description": "SIMULATED navigation marker: Address.",
+      "observations": [
+        "Illustrative marker only; this position was not detected in your video."
+      ],
+      "evidence_ids": [],
+      "visible": true
+    },
+    {
+      "id": "P2",
+      "timestamp": 0.4,
+      "uncertainty": null,
+      "confidence": 0.0,
+      "description": "SIMULATED navigation marker: Takeaway.",
+      "observations": [
+        "Illustrative marker only; this position was not detected in your video."
+      ],
+      "evidence_ids": [],
+      "visible": true
+    },
+    {
+      "id": "P3",
+      "timestamp": 0.7,
+      "uncertainty": null,
+      "confidence": 0.0,
+      "description": "SIMULATED navigation marker: Lead arm parallel, backswing.",
+      "observations": [
+        "Illustrative marker only; this position was not detected in your video."
+      ],
+      "evidence_ids": [],
+      "visible": true
+    },
+    {
+      "id": "P4",
+      "timestamp": 1.1,
+      "uncertainty": null,
+      "confidence": 0.0,
+      "description": "SIMULATED navigation marker: Top.",
+      "observations": [
+        "Illustrative marker only; this position was not detected in your video."
+      ],
+      "evidence_ids": [],
+      "visible": true
+    },
+    {
+      "id": "P5",
+      "timestamp": 1.3,
+      "uncertainty": null,
+      "confidence": 0.0,
+      "description": "SIMULATED navigation marker: Lead arm parallel, downswing.",
+      "observations": [
+        "Illustrative marker only; this position was not detected in your video."
+      ],
+      "evidence_ids": [],
+      "visible": true
+    },
+    {
+      "id": "P6",
+      "timestamp": 1.4,
+      "uncertainty": null,
+      "confidence": 0.0,
+      "description": "SIMULATED navigation marker: Delivery.",
+      "observations": [
+        "Illustrative marker only; this position was not detected in your video."
+      ],
+      "evidence_ids": [],
+      "visible": true
+    },
+    {
+      "id": "P7",
+      "timestamp": 1.5,
+      "uncertainty": null,
+      "confidence": 0.0,
+      "description": "SIMULATED navigation marker: Impact.",
+      "observations": [
+        "Illustrative marker only; this position was not detected in your video."
+      ],
+      "evidence_ids": [],
+      "visible": true
+    },
+    {
+      "id": "P8",
+      "timestamp": 1.65,
+      "uncertainty": null,
+      "confidence": 0.0,
+      "description": "SIMULATED navigation marker: Post-impact.",
+      "observations": [
+        "Illustrative marker only; this position was not detected in your video."
+      ],
+      "evidence_ids": [],
+      "visible": true
+    },
+    {
+      "id": "P9",
+      "timestamp": 2.1,
+      "uncertainty": null,
+      "confidence": 0.0,
+      "description": "SIMULATED navigation marker: Follow-through.",
+      "observations": [
+        "Illustrative marker only; this position was not detected in your video."
+      ],
+      "evidence_ids": [],
+      "visible": true
+    },
+    {
+      "id": "P10",
+      "timestamp": 2.7,
+      "uncertainty": null,
+      "confidence": 0.0,
+      "description": "SIMULATED navigation marker: Finish.",
+      "observations": [
+        "Illustrative marker only; this position was not detected in your video."
+      ],
+      "evidence_ids": [
+        "demo-e1"
+      ],
+      "visible": true
+    }
+  ],
+  "strengths": [
+    "demo-strength"
+  ],
+  "primary_improvement": "demo-focus",
+  "secondary_improvements": [],
+  "findings": [
+    {
+      "id": "demo-strength",
+      "title": "Example strength: a controlled finish",
+      "category": "follow_through",
+      "finding_type": "strength",
+      "description": "A live report would describe the observed finish here and link supporting video evidence. This is a simulated example.",
+      "confidence": 0.0,
+      "priority": 2,
+      "position_ids": [
+        "P10"
+      ],
+      "evidence_ids": [
+        "demo-e1"
+      ],
+      "potential_causes": [],
+      "alternative_explanations": [
+        "No assessment has been made."
+      ],
+      "performance_effects": [
+        "A repeatable finish can help evaluate balance."
+      ],
+      "recommended_correction": "",
+      "drill_ids": []
+    },
+    {
+      "id": "demo-focus",
+      "title": "Example focus: finish control",
+      "category": "follow_through",
+      "finding_type": "improvement",
+      "description": "This example shows how a priority improvement connects to a specific practice task. It is not a finding about your swing.",
+      "confidence": 0.0,
+      "priority": 1,
+      "position_ids": [
+        "P10"
+      ],
+      "evidence_ids": [
+        "demo-e1"
+      ],
+      "potential_causes": [
+        "A live assessment would distinguish plausible contributors from observations."
+      ],
+      "alternative_explanations": [
+        "Finish style may be intentional."
+      ],
+      "performance_effects": [
+        "A stable finish may support repeatable practice."
+      ],
+      "recommended_correction": "Example only: make comfortable half swings and review finish stability.",
+      "drill_ids": [
+        "demo-drill"
+      ]
+    }
+  ],
+  "measurements": [],
+  "evidence": [
+    {
+      "id": "demo-e1",
+      "source_type": "native_video",
+      "timestamp": 2.7,
+      "interval": null,
+      "position_id": "P10",
+      "observation": "SIMULATED evidence marker, not a visual observation of this recording.",
+      "measurement_ids": [],
+      "relevant_landmarks": [],
+      "confidence": 0.0,
+      "annotations": []
+    }
+  ],
+  "drills": [
+    {
+      "id": "demo-drill",
+      "title": "Example: hold a comfortable finish",
+      "purpose": "Demonstrate a drill with observable success criteria.",
+      "instructions": [
+        "Use a clear, level practice area.",
+        "Make a comfortable half swing.",
+        "Allow a natural finish and pause before resetting."
+      ],
+      "repetitions": "Two sets of five gentle rehearsals.",
+      "equipment": [
+        "Golf club"
+      ],
+      "success_criteria": [
+        "Finish remains comfortable and stable without an unintended step."
+      ],
+      "finding_ids": [
+        "demo-focus"
+      ]
+    }
+  ],
+  "practice_focus": "Explore the report interface. Switch off Mock Analysis only when you want to send your video for live analysis.",
+  "follow_up_questions": [
+    "Which part of your swing would you like a live analysis to investigate?"
+  ],
+  "analysis_limitations": [
+    "SIMULATED: no golf coaching conclusions were drawn from this video.",
+    "Mock timestamps are scaled navigation examples. Local skeleton overlays, when present, are real Vision detections."
+  ],
+  "native": {
+    "coach_notes": "SIMULATED COACH NOTES. A live native report puts the coach's free-form narrative here: what stands out in the swing, how the pieces connect, and what to work on first.",
+    "key_moments": [
+      {
+        "label": "Impact (example)",
+        "timestamp": 1.5,
+        "interval": null,
+        "inspection": "SIMULATED: a live report says how closely this moment was inspected.",
+        "observation": "SIMULATED key moment; tap to jump to this time.",
+        "confidence": 0.0
+      }
+    ],
+    "position_details": [
+      {
+        "position_id": "P10",
+        "body": "SIMULATED body note for this position.",
+        "club": "SIMULATED club note for this position.",
+        "notes": [
+          "Illustrative only."
+        ]
+      }
+    ],
+    "club": {
+      "shaft_plane": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "clubface": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "club_path": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "low_point": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "strike": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "notes": [
+        "SIMULATED: club observations appear here."
+      ]
+    },
+    "body": {
+      "posture": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "pivot": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "sequencing": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "weight_shift": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "head": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "arms": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "wrists": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "balance": {
+        "assessment": "SIMULATED: not observed.",
+        "confidence": 0.0,
+        "timestamp": null,
+        "interval": null
+      },
+      "notes": [
+        "SIMULATED: body observations appear here."
+      ]
+    },
+    "ball_flight": {
+      "assessment": null,
+      "confidence": 0.0,
+      "timestamp": null,
+      "interval": null
+    },
+    "impact_sound": {
+      "assessment": null,
+      "confidence": 0.0,
+      "timestamp": null,
+      "interval": null
+    },
+    "tempo": {
+      "takeaway_start": null,
+      "top": null,
+      "impact": null,
+      "backswing_frames": null,
+      "downswing_frames": null,
+      "frame_basis": "SIMULATED: no frames were counted.",
+      "backswing_to_downswing_ratio": null,
+      "assessment": null,
+      "confidence": 0.0
+    },
+    "capture": {
+      "view": "SIMULATED: camera view not assessed.",
+      "framing": "Not assessed.",
+      "lighting_and_blur": "Not assessed.",
+      "temporal_detail": "Not assessed.",
+      "audio": "Not assessed.",
+      "occlusions": [],
+      "filming_tips": [
+        "A live report gives filming tips here."
+      ]
+    },
+    "not_visible": [
+      "SIMULATED: nothing in this video was assessed."
+    ]
+  }
+}

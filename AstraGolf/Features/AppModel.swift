@@ -12,7 +12,11 @@ final class DeveloperSettings {
         self.defaults = defaults
         backendURL = defaults.string(forKey: "backendURL") ?? "http://localhost:8000"
         mock = defaults.object(forKey: "mock") as? Bool ?? true
-        mode = defaults.string(forKey: "mode") ?? "C"
+        // Native mode became the default (settings version 2): switch an earlier saved default once.
+        if defaults.integer(forKey: "settingsVersion") < 2 {
+            defaults.set("N", forKey: "mode"); defaults.set(2, forKey: "settingsVersion")
+        }
+        mode = defaults.string(forKey: "mode") ?? "N"
         reasoning = defaults.string(forKey: "reasoning") ?? "high"
     }
     var configuration: AnalysisConfiguration { AnalysisConfiguration(mode: mode, reasoning_effort: reasoning, mock: mock) }
