@@ -1,0 +1,35 @@
+# ==========================================
+# SECRETS & KEYS (Crucial for API security)
+# ==========================================
+# Exclude explicit key files, config properties, and environment variables
+*.env
+*.env.*
+Secrets.swift
+Secrets.plist
+Keys.swift
+Keys.plist  
+Config.plist
+xcconfig/Private.xcconfig
+
+# ==========================================
+# Xcode & macOS User Data
+# ==========================================
+# User-specific Xcode state
+*.xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# Xcode build products & derived data
+DerivedData/
+build/
+*.build/ 
+*.xcarchive 
+
+# Swift Package Manager build artifacts
+.build/
+.swiftpm/
+
+# ==========================================
+# macOS System Files
+# ==========================================
+.DS_Store
